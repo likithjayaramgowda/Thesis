@@ -1,0 +1,2 @@
+dataset,view,pairs,pairs_available,pairs_sampled,seed,corr_median,corr_max,source
+DAGM,classification,"phash-near, train-test and val-test",162526,20000,42,0.5666,0.5998,results/integrity/cross_split_pairs_dagm_near.csv.gz

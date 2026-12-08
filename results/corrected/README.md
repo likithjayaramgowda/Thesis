@@ -104,3 +104,5 @@ All files are new; nothing under `results/` was edited.
 | `ksdd2_clean_image_notes.csv` | Clean images with a missing label or in validation |
 | `ksdd2_reproduction_check.csv` | Rerun against published values |
 | `rescore_ksdd2_clean.py` | Script that writes the CSVs; run from the repository root |
+
+NEU-DET classifiers were also re-scored without 5 near-duplicate test crops (800 images, inference only): see `results/corrected/neu_det_clean_rescore.csv`, written by `scripts/rescore_neu_det_clean.py`.

@@ -1,0 +1,1 @@
+DAGM phash "near" matches (in `cross_split_pairs_dagm_near.csv.gz`) are texture-level false positives, not duplicate images: pixel correlation reached only 0.5998 (≈ 0.60) over 20,000 pairs sampled from the 162,526 train-test and val-test near pairs in the classification view (`results/integrity/dagm_near_correlation.csv`).

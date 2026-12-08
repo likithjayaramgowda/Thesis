@@ -83,6 +83,12 @@ No leakage was found in the code. Two checks needed the original data:
 - **Done:** whether the KSDD2 duplicates cross splits (finding 4). They do; see below.
 - **Open:** why NEU-DET has about 50 more images than 5 classes × 300 would give (1,550 against 1,500).
 
+Duplicate check by dataset (`scripts/check_splits.py`, files on disk only; reports in `results/integrity/`):
+
+- **DAGM:** clean. No exact duplicates across splits; the near matches are texture false positives (max correlation 0.60 over 20,000 sampled pairs, `results/integrity/dagm_near_correlation.csv`).
+- **NEU-DET:** 5 near-duplicate test crops, all correctly classified by the three classifiers; after removing them, accuracy and macro-F1 are within 0.0001 of the published values (`results/corrected/neu_det_clean_rescore.csv`).
+- **KSDD2:** leakage confirmed and re-scored on the 136 clean images (detectors on the 101 of them that have labels); details below.
+
 ### KSDD2: test images leaked into training
 
 365 of 501 test images leaked into YOLO training and at least 37 into classifier training via a second preprocessing run (lowercase file names). Published KSDD2 test scores therefore include images seen in training.

@@ -1,0 +1,4 @@
+model,model_file,n_images,n_removed,n_errors,accuracy,f1_macro,published_accuracy,published_f1_macro,published_source,full_test_n_images,full_test_rerun_accuracy,full_test_rerun_f1_macro,full_test_rerun_errors
+resnet50,models/cnn/onnx/NEU-DET_resnet50_sanitized.onnx,800,5,1,0.9988,0.999,0.9988,0.999,results/Colab_results/results/tables/cnn_test_results.csv,805,0.9988,0.999,1
+efficientnet_b0,models/cnn/onnx/NEU-DET_efficientnet_b0_fp32_sanitized.onnx,800,5,12,0.985,0.9854,0.9851,0.9855,results/Colab_results/results/tables/cnn_test_results.csv,805,0.9851,0.9855,12
+mobilenet_v3_large,models/cnn/onnx/NEU-DET_mobilenet_v3_large_fp32_sanitized.onnx,800,5,11,0.9862,0.9856,0.9863,0.9857,results/Colab_results/results/tables/cnn_test_results.csv,805,0.9863,0.9857,11
