@@ -1,0 +1,315 @@
+{
+  "dataset": "DAGM",
+  "detector": {
+    "file": "models/yolo/onnx/DAGM_yolov8n.onnx",
+    "sha256": "4181907bb31fc113d473d5870fe0b6f51a89d053f011e69167bb5d201753a640",
+    "classes": [
+      "defect"
+    ],
+    "input_size": 640,
+    "pad_value": 114,
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "preprocessing": "RGB; letterbox with bilinear resize (no antialias); /255; NCHW float32",
+    "decoding": "best class per anchor; per-class greedy NMS; xyxy in original pixels"
+  },
+  "classifier": {
+    "file": "models/cnn/onnx/DAGM_mobilenet_v3_large_fp32_sanitized.onnx",
+    "sha256": "2c54f69716ddc90c126c6a49a084a3bd7ee9f3a660869761f8aa6d11a8458abf",
+    "classes": [
+      "defective",
+      "non_defective"
+    ],
+    "input_size": 224,
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ],
+    "preprocessing": "RGB; antialiased bilinear resize to 224x224 as in Pillow (aspect not kept; see demo/README.md); /255; normalise; NCHW float32; softmax"
+  },
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "pillow": "13.0.0"
+  },
+  "images": [
+    {
+      "file": "dagm_c1_test_0188.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.566771,
+          "x1": 132.127,
+          "y1": 296.59,
+          "x2": 268.31,
+          "y2": 400.472
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999971,
+          "non_defective": 2.9e-05
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_test_0254.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.011131,
+          "non_defective": 0.988869
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_test_0262.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.013903,
+          "non_defective": 0.986097
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_train_0673.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.013998,
+          "non_defective": 0.986002
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_train_0694.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.056616,
+          "non_defective": 0.943384
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_train_0780.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.052552,
+          "non_defective": 0.947448
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_train_0902.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.571215,
+          "x1": 10.449,
+          "y1": 227.644,
+          "x2": 99.366,
+          "y2": 326.512
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.976995,
+          "non_defective": 0.023005
+        }
+      }
+    },
+    {
+      "file": "dagm_c1_train_1134.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.554996,
+          "x1": 47.885,
+          "y1": 32.669,
+          "x2": 135.909,
+          "y2": 123.501
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.975677,
+          "non_defective": 0.024323
+        }
+      }
+    },
+    {
+      "file": "dagm_c2_test_0356.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.827001,
+          "x1": 337.746,
+          "y1": 341.253,
+          "x2": 389.074,
+          "y2": 369.502
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999928,
+          "non_defective": 7.2e-05
+        }
+      }
+    },
+    {
+      "file": "dagm_c2_test_0519.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.788172,
+          "x1": 216.554,
+          "y1": 84.572,
+          "x2": 354.027,
+          "y2": 127.153
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999943,
+          "non_defective": 5.7e-05
+        }
+      }
+    },
+    {
+      "file": "dagm_c2_train_0752.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.780151,
+          "x1": 146.337,
+          "y1": 225.429,
+          "x2": 293.156,
+          "y2": 272.368
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999917,
+          "non_defective": 8.3e-05
+        }
+      }
+    },
+    {
+      "file": "dagm_c3_train_1064.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.065734,
+          "non_defective": 0.934266
+        }
+      }
+    },
+    {
+      "file": "dagm_c4_train_0816.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.004154,
+          "non_defective": 0.995846
+        }
+      }
+    },
+    {
+      "file": "dagm_c4_train_0872.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.789911,
+          "x1": 146.809,
+          "y1": 30.201,
+          "x2": 232.414,
+          "y2": 87.782
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999883,
+          "non_defective": 0.000117
+        }
+      }
+    },
+    {
+      "file": "dagm_c5_train_0623.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.384249,
+          "non_defective": 0.615751
+        }
+      }
+    },
+    {
+      "file": "dagm_c5_train_0870.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.550705,
+          "x1": 68.49,
+          "y1": 233.528,
+          "x2": 179.565,
+          "y2": 309.388
+        }
+      ],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.321652,
+          "non_defective": 0.678348
+        }
+      }
+    }
+  ]
+}

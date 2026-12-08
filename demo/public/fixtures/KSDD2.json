@@ -1,0 +1,304 @@
+{
+  "dataset": "KSDD2",
+  "detector": {
+    "file": "models/yolo/onnx/KSDD2_yolov8n.onnx",
+    "sha256": "c6a1628394a55b5ef335a3c10640e61134cc869048cf49c2b908a180150c64ba",
+    "classes": [
+      "defect"
+    ],
+    "input_size": 640,
+    "pad_value": 114,
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "preprocessing": "RGB; letterbox with bilinear resize (no antialias); /255; NCHW float32",
+    "decoding": "best class per anchor; per-class greedy NMS; xyxy in original pixels"
+  },
+  "classifier": {
+    "file": "models/cnn/onnx/KSDD2_mobilenet_v3_large_fp32_sanitized.onnx",
+    "sha256": "65f2bcf4c3c2bee3358f404fe49f5cd4dd52c1c54498ab6a9f1f2f38eaeb3a19",
+    "classes": [
+      "defective",
+      "non_defective"
+    ],
+    "input_size": 224,
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ],
+    "preprocessing": "RGB; antialiased bilinear resize to 224x224 as in Pillow (aspect not kept; see demo/README.md); /255; normalise; NCHW float32; softmax"
+  },
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "pillow": "13.0.0"
+  },
+  "images": [
+    {
+      "file": "ksdd2_Test_20080.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.25891,
+          "non_defective": 0.74109
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Test_20091.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.034635,
+          "non_defective": 0.965365
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Test_20253.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.021568,
+          "non_defective": 0.978432
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Test_20953.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.13694,
+          "non_defective": 0.86306
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Test_20969.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.973367,
+          "non_defective": 0.026633
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Test_20993.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.053423,
+          "non_defective": 0.946577
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_10090.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.272481,
+          "x1": 8.334,
+          "y1": 577.085,
+          "x2": 136.826,
+          "y2": 595.235
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.506841,
+          "non_defective": 0.493159
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_10457.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.63073,
+          "x1": 0.0,
+          "y1": 386.994,
+          "x2": 78.711,
+          "y2": 448.666
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.997813,
+          "non_defective": 0.002187
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_10638.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.323913,
+          "x1": 0.0,
+          "y1": 442.837,
+          "x2": 347.693,
+          "y2": 608.613
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.998868,
+          "non_defective": 0.001132
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_11028.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.024713,
+          "non_defective": 0.975287
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_11195.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.503867,
+          "x1": 395.487,
+          "y1": 2.015,
+          "x2": 640.0,
+          "y2": 63.326
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.995493,
+          "non_defective": 0.004507
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_11566.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.08209,
+          "non_defective": 0.91791
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_11912.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.96995,
+          "non_defective": 0.03005
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_12005.jpg",
+      "detections": [],
+      "classification": {
+        "class_id": 1,
+        "class": "non_defective",
+        "probabilities": {
+          "defective": 0.0029,
+          "non_defective": 0.9971
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_12070.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.507586,
+          "x1": 385.117,
+          "y1": 308.134,
+          "x2": 640.0,
+          "y2": 342.846
+        },
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.376455,
+          "x1": 525.645,
+          "y1": 313.985,
+          "x2": 637.322,
+          "y2": 327.841
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.997597,
+          "non_defective": 0.002403
+        }
+      }
+    },
+    {
+      "file": "ksdd2_Train_12303.jpg",
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "confidence": 0.371774,
+          "x1": 0.0,
+          "y1": 71.278,
+          "x2": 394.729,
+          "y2": 213.706
+        }
+      ],
+      "classification": {
+        "class_id": 0,
+        "class": "defective",
+        "probabilities": {
+          "defective": 0.999981,
+          "non_defective": 1.9e-05
+        }
+      }
+    }
+  ]
+}

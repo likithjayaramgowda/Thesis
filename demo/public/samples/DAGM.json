@@ -1,0 +1,192 @@
+{
+  "dataset": "DAGM",
+  "classes": [
+    "defect"
+  ],
+  "images": [
+    {
+      "file": "dagm_c1_test_0188.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 188086,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 127.0,
+          "y1": 296.0,
+          "x2": 276.0,
+          "y2": 403.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c1_test_0254.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 189944,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c1_test_0262.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 181446,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c1_train_0673.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 183800,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c1_train_0694.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 193476,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c1_train_0780.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 186628,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c1_train_0902.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 181493,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 17.0,
+          "y1": 234.0,
+          "x2": 91.0,
+          "y2": 321.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c1_train_1134.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 178316,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 49.0,
+          "y1": 36.0,
+          "x2": 134.0,
+          "y2": 120.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c2_test_0356.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 209478,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 337.0,
+          "y1": 334.0,
+          "x2": 394.0,
+          "y2": 373.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c2_test_0519.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 160514,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 218.0,
+          "y1": 87.0,
+          "x2": 351.0,
+          "y2": 130.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c2_train_0752.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 176342,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 154.0,
+          "y1": 222.0,
+          "x2": 289.0,
+          "y2": 271.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c3_train_1064.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 134980,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c4_train_0816.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 118466,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c4_train_0872.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 119415,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 147.0,
+          "y1": 26.0,
+          "x2": 230.0,
+          "y2": 90.0
+        }
+      ]
+    },
+    {
+      "file": "dagm_c5_train_0623.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 150275,
+      "boxes": []
+    },
+    {
+      "file": "dagm_c5_train_0870.jpg",
+      "width": 512,
+      "height": 512,
+      "bytes": 152037,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 81.0,
+          "y1": 242.0,
+          "x2": 175.0,
+          "y2": 301.0
+        }
+      ]
+    }
+  ]
+}

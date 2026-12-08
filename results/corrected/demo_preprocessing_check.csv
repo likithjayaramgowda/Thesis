@@ -1,0 +1,4 @@
+dataset,model,evaluation_set,n_images,n_correct,accuracy,reference_accuracy,reference_source,reproduced,input_tensors_identical_to_notebook_03,pillow
+NEU-DET,mobilenet_v3_large,published test split,805,794,0.9863,0.9863,results/Colab_results/results/tables/TABLE_CNN_ClassificationBenchmark_All.csv,True,805,13.0.0
+DAGM,mobilenet_v3_large,published test split,766,738,0.9634,0.9634,results/Colab_results/results/tables/TABLE_CNN_ClassificationBenchmark_All.csv,True,766,13.0.0
+KSDD2,mobilenet_v3_large,clean subset,136,126,0.9265,0.9265,results/corrected/ksdd2_clean_rescore.csv,True,136,13.0.0

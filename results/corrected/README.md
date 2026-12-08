@@ -137,3 +137,5 @@ Written by `scripts/build_corrected_tables.py` from existing CSVs; that script r
 - `best_models.csv`: KSDD2 rows rest on small clean subsets and should not be used to prefer one model.
 - NEU-DET results cover 5 of its 6 classes (finding 3).
 <!-- corrected-tables:end -->
+
+`demo_preprocessing_check.csv` (written by `tools/check_demo_preprocessing.py`) confirms that the demo classifier preprocessing gives the same input tensors as notebook 03 and reproduces the MobileNetV3-Large accuracy: published values for NEU-DET and DAGM, clean-subset value for KSDD2.

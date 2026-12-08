@@ -1,0 +1,192 @@
+{
+  "dataset": "KSDD2",
+  "classes": [
+    "defect"
+  ],
+  "images": [
+    {
+      "file": "ksdd2_Test_20080.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 114123,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Test_20091.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 110320,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Test_20253.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 107674,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Test_20953.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 112583,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Test_20969.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 113439,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 101.5,
+          "y1": 389.79,
+          "x2": 493.39,
+          "y2": 469.4
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Test_20993.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 111516,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Train_10090.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 109638,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 0.0,
+          "y1": 572.68,
+          "x2": 128.0,
+          "y2": 597.8
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_10457.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 108047,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 0.0,
+          "y1": 404.9,
+          "x2": 61.48,
+          "y2": 442.07
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_10638.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 114594,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 0.0,
+          "y1": 438.89,
+          "x2": 360.0,
+          "y2": 640.0
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_11028.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 115511,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Train_11195.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 119442,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 386.72,
+          "y1": -0.0,
+          "x2": 640.0,
+          "y2": 75.23
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_11566.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 109761,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Train_11912.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 113880,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 562.09,
+          "y1": 435.4,
+          "x2": 595.48,
+          "y2": 448.5
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_12005.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 113304,
+      "boxes": []
+    },
+    {
+      "file": "ksdd2_Train_12070.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 124585,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 386.78,
+          "y1": 312.0,
+          "x2": 631.65,
+          "y2": 330.0
+        }
+      ]
+    },
+    {
+      "file": "ksdd2_Train_12303.jpg",
+      "width": 640,
+      "height": 640,
+      "bytes": 118131,
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "defect",
+          "x1": 0.0,
+          "y1": 55.0,
+          "x2": 400.0,
+          "y2": 213.0
+        }
+      ]
+    }
+  ]
+}
