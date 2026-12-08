@@ -47,3 +47,6 @@ desktop.ini
 
 # Temporary figure smoke-test output
 results/_tmp_figures_smoketest/
+
+# Third-party papers (not redistributed)
+papers/

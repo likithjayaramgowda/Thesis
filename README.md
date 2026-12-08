@@ -4,6 +4,9 @@ Master Thesis Project
 Author: Likith Jayaram Gowda
 Target Hardware (local/edge): Intel Core i5-1335U | 16 GB RAM | Windows 11 | CPU-only
 
+**Corrections:** some results and claims in this README and in the thesis are wrong or overstated.  
+Read [docs/ERRATA.md](docs/ERRATA.md) before citing any number.
+
 ---
 
 ## Project Overview

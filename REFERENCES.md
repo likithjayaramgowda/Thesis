@@ -1,0 +1,97 @@
+# References
+
+- 1-s2.0-S088832702100457X-main | DOI/URL:
+- 1-s2.0-S0957417425031045-main | DOI/URL:
+- 1-s2.0-S1877050922023638-main | DOI/URL:
+- 1-s2.0-S187705092302207X-main | DOI/URL:
+- 1-s2.0-S2212827125005724-main | DOI/URL:
+- 1-s2.0-S2214860421001305-mainext | DOI/URL:
+- 1-s2.0-S2590123025014781-main | DOI/URL:
+- 10.17350-HJSE19030000357-4623817 | DOI/URL:
+- 74a91ca6-8780-4886-9eeb-ad934352696f_131905_-_mazhar_mohsin | DOI/URL:
+- A Deep Learning Framework for Classifying Autism Spectrum Disorder from fMRI Images | DOI/URL:
+- A Multi-Stage Deep Learning Pipeline for Crack Detection and Segmentation in High-Speed Rail Brake Discs | DOI/URL:
+- An Children Autism Spectrum Disorder Diagnosis using Convolutional Neural Network and Recurrent Neural Network | DOI/URL:
+- Anomaly Detection in Industrial Quality Control with Computer Vision and Deep Learning | DOI/URL:
+- Artificial Intelligence and its Algorithmic Foundations Reshaping the Future | DOI/URL:
+- Automated Quality Inspection in Manufacturing with Computer Vision Systems Using Transfer Learning on ResNet50 | DOI/URL:
+- BDCC-08-00007 | DOI/URL:
+- CII2022-47-50 | DOI/URL:
+- Chenhao Ran Thesis | DOI/URL:
+- Cluster optimization and algorithm design for machine vision in industrial robot control systems | DOI/URL:
+- Combined Cloud and Deep Learning Models for Enhanced Decision Support | DOI/URL:
+- Computer Vision for Automated Quality Inspection in Manufacturing | DOI/URL:
+- Cost Effective Machine Vision System for Real-Time Defect Detection and Energy Efficiency in Learning Factories | DOI/URL:
+- Crime Scene Object Detection for Forensic Investigations Using Faster R-CNN and YOLOv5 Models | DOI/URL:
+- Deep Learning and Computer Vision Techniques for Enhanced Quality Control in Manufacturing Processes | DOI/URL:
+- Deep Learning for Automated Defect Detection in Industrial Manufacturing | DOI/URL:
+- Deep Learning for Automatic Vision-Based Recognition of Industrial Surface Defects A Survey | DOI/URL:
+- Enhancing manufacturing efficiency and quality through automation and deep learning: addressing redundancy, defects, vibration analysis and material strength optimization | DOI/URL:
+- IJRR19 | DOI/URL:
+- Integrating Computer Vision and Deep Learning for Automated Object Diagnosis and Repair | DOI/URL:
+- Journal of Nanomaterials - 2022 - BramahHazela - Machine Learning  Supervised Algorithms to Determine the Defect in | DOI/URL:
+- Journal of Sensors - 2022 - Wang - Surface Defect Detection with Modified Real‐Time Detector YOLOv3 | DOI/URL:
+- Optimizing Video Streaming Services Using Edge Computing for Reduced Latency with Bandwidth Allocation Algorithms and Federated Learning | DOI/URL:
+- Prediction of Flank Wear in Turning of Monel K500 by Using Machine Learning Model in Comparison With Experimental Analysis | DOI/URL:
+- Quality Inspection and Defect Recognition Technology for Intelligent Manufacturing Based on Machine Vision | DOI/URL:
+- Real-time Industrial Surface Defect Detection Based on Lightweight Convolutional Neural Networks | DOI/URL:
+- ResNet-50 Transfer Learning Model for Diabetic Foot Ulcer Detection Using Thermal Images | DOI/URL:
+- Research on Intelligent Detection Algorithm of Small Foreign Objects in Images Based on Deep Learning | DOI/URL:
+- The Role of Computer Vision in Automating Defect Detection in Manufacturing | DOI/URL:
+- Understanding the Underlying Mechanics of Binary Brainwaves and Bayesian Frameworks | DOI/URL:
+- Unmanned aerial vehicle | DOI/URL:
+- algorithms-14-00257-v2 | DOI/URL:
+- algorithms-16-00095 | DOI/URL:
+- applsci-12-06633 | DOI/URL:
+- applsci-13-09222 | DOI/URL:
+- applsci-14-05325 | DOI/URL:
+- applsci-14-06774-v2 | DOI/URL:
+- applsci-14-09708 | DOI/URL:
+- applsci-15-01406-v2 | DOI/URL:
+- asi-07-00127 | DOI/URL:
+- biomimetics-09-00607 | DOI/URL:
+- buildings-14-00669 | DOI/URL:
+- coatings-13-01202-v2 | DOI/URL:
+- drones-07-00031-v5 | DOI/URL:
+- electronics-12-04388 | DOI/URL:
+- electronics-13-03129-v2 | DOI/URL:
+- electronics-14-00054 | DOI/URL:
+- electronics-14-00638-v2 | DOI/URL:
+- electronics-14-01143 | DOI/URL:
+- electronics-14-04877-v2 | DOI/URL:
+- energies-17-05177-v2 | DOI/URL:
+- engproc-20-00009 | DOI/URL:
+- fbioe-09-810876 | DOI/URL:
+- fbioe-10-945248 | DOI/URL:
+- fnbot-17-1263739 | DOI/URL:
+- fphy-12-1419998 | DOI/URL:
+- frai-8-1675154 | DOI/URL:
+- frobt-12-1554196 | DOI/URL:
+- informatics-11-00025 | DOI/URL:
+- information-16-00348 | DOI/URL:
+- jimaging-09-00193-v3 | DOI/URL:
+- journal.pone.0279035 | DOI/URL:
+- journal.pone.0295400 | DOI/URL:
+- journal.pone.0323248 | DOI/URL:
+- journal.pone.0327546 | DOI/URL:
+- life-15-00327 | DOI/URL:
+- machines-13-00684-v2 | DOI/URL:
+- metals-13-01439 | DOI/URL:
+- micromachines-13-00072 | DOI/URL:
+- micromachines-14-00570-v2 | DOI/URL:
+- processes-11-01357 | DOI/URL:
+- remotesensing-15-03975-v2 | DOI/URL:
+- remotesensing-17-03476-v2 | DOI/URL:
+- s10462-024-10956-3 | DOI/URL:
+- s10845-025-02672-8 | DOI/URL:
+- s12596-023-01340-5 | DOI/URL:
+- s41598-025-18315-0 | DOI/URL:
+- sensors-20-01650 | DOI/URL:
+- sensors-23-03761-v2 | DOI/URL:
+- sensors-24-00232 | DOI/URL:
+- sensors-24-06268-v2 | DOI/URL:
+- sensors-24-06495-v2 | DOI/URL:
+- sensors-25-01645 | DOI/URL:
+- ssrn-5205180 | DOI/URL:
+- technologies-11-00040 | DOI/URL:
+- v1 covered | DOI/URL:
