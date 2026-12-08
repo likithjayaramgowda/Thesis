@@ -1,0 +1,10 @@
+dataset,model,format,evaluation_set,n_samples,n_source_images,num_classes,test_accuracy,test_f1_macro,size_source,n_defective,accuracy_ci95_low,accuracy_ci95_high,defective_recall,defective_recall_ci95_low,defective_recall_ci95_high,published_test_size_replaced
+NEU-DET,resnet50,pytorch,published test split,805,233,5,0.9988,0.999,results/tables/cnn_cpu_inference.csv num_samples; source images: notebook 01 statistics cell output,,,,,,,
+NEU-DET,efficientnet_b0,pytorch,published test split,805,233,5,0.9851,0.9855,results/tables/cnn_cpu_inference.csv num_samples; source images: notebook 01 statistics cell output,,,,,,,
+NEU-DET,mobilenet_v3_large,pytorch,published test split,805,233,5,0.9863,0.9857,results/tables/cnn_cpu_inference.csv num_samples; source images: notebook 01 statistics cell output,,,,,,,
+DAGM,resnet50,pytorch,published test split,766,766,2,0.9948,0.9882,results/tables/cnn_cpu_inference.csv num_samples,,,,,,,
+DAGM,efficientnet_b0,pytorch,published test split,766,766,2,0.8629,0.7499,results/tables/cnn_cpu_inference.csv num_samples,,,,,,,
+DAGM,mobilenet_v3_large,pytorch,published test split,766,766,2,0.9634,0.9159,results/tables/cnn_cpu_inference.csv num_samples,,,,,,,
+KSDD2,resnet50,onnx_fp32,clean subset,136,136,2,0.9485,0.8905,results/corrected/ksdd2_clean_rescore.csv,17,0.9044,0.9779,0.8824,0.6875,1.0,501
+KSDD2,efficientnet_b0,onnx_fp32,clean subset,136,136,2,0.9118,0.8373,results/corrected/ksdd2_clean_rescore.csv,17,0.8676,0.9559,0.9412,0.8,1.0,501
+KSDD2,mobilenet_v3_large,onnx_fp32,clean subset,136,136,2,0.9265,0.8592,results/corrected/ksdd2_clean_rescore.csv,17,0.8824,0.9632,0.9412,0.8095,1.0,501

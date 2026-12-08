@@ -1,0 +1,10 @@
+pipeline,dataset,model,format,evaluation_set,n_samples,n_candidates,map50,accuracy,latency_ms,fps,timing_scope,cpu_time_proxy_wh_per_1000,score
+yolo,DAGM,yolov8n,pytorch,published test split,766,2,0.991,,69.36,14.4,end_to_end,0.14617,0.9697
+yolo,KSDD2,yolov8n,pytorch,clean subset,101,2,0.5502,,80.36,12.4,end_to_end,0.16089,0.5536
+yolo,NEU-DET,yolov8n,pytorch,published test split,233,2,0.7235,,55.67,18.0,end_to_end,0.33939,0.7186
+yolo,DAGM,yolov8n,onnx_fp32,published test split,766,2,0.9959,,43.64,22.9,model_only,0.10237,0.9819
+yolo,KSDD2,yolov8n,onnx_fp32,clean subset,101,2,0.5502,,52.19,19.2,model_only,0.12506,0.5604
+yolo,NEU-DET,yolov8n,onnx_fp32,published test split,233,2,0.7209,,37.91,26.4,model_only,0.242,0.7169
+cnn,DAGM,mobilenet_v3_large,onnx_fp32,published test split,766,15,,0.9634,5.34,187.3,model_only,0.01142,0.9519
+cnn,KSDD2,mobilenet_v3_large,onnx_fp32,clean subset,136,3,,0.9265,5.35,186.8,model_only,0.01018,0.9225
+cnn,NEU-DET,mobilenet_v3_large,onnx_fp32,published test split,805,15,,0.9863,5.37,186.1,model_only,0.0117,0.9761

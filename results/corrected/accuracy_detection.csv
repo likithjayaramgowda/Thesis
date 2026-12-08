@@ -1,0 +1,7 @@
+dataset,model,format,evaluation_set,n_samples,n_source_images,map50,map50_95,precision,recall,f1,size_source,n_defective,published_test_size_replaced
+NEU-DET,yolov8n,pytorch,published test split,233,233,0.7235,0.4,0.6336,0.7187,0.6735,notebook 01 statistics cell output,,
+NEU-DET,yolov8s,pytorch,published test split,233,233,0.7191,0.4047,0.6812,0.6813,0.6813,notebook 01 statistics cell output,,
+DAGM,yolov8n,pytorch,published test split,766,766,0.991,0.6363,0.9641,1.0,0.9817,docs/ERRATA.md finding 4 (notebook 02 test run),,
+DAGM,yolov8s,pytorch,published test split,766,766,0.9931,0.6223,0.9674,0.9898,0.9785,docs/ERRATA.md finding 4 (notebook 02 test run),,
+KSDD2,yolov8n,pytorch,clean subset,101,101,0.5502,0.2472,0.704,0.5455,0.6147,results/corrected/ksdd2_clean_rescore.csv,11,503
+KSDD2,yolov8s,pytorch,clean subset,101,101,0.541,0.2631,0.572,0.6364,0.6025,results/corrected/ksdd2_clean_rescore.csv,11,503

@@ -106,3 +106,34 @@ All files are new; nothing under `results/` was edited.
 | `rescore_ksdd2_clean.py` | Script that writes the CSVs; run from the repository root |
 
 NEU-DET classifiers were also re-scored without 5 near-duplicate test crops (800 images, inference only): see `results/corrected/neu_det_clean_rescore.csv`, written by `scripts/rescore_neu_det_clean.py`.
+
+<!-- corrected-tables:start -->
+## Corrected tables and ranking
+
+Written by `scripts/build_corrected_tables.py` from existing CSVs; that script runs no model. Findings refer to `docs/ERRATA.md`.
+
+- `accuracy_classification.csv`: NEU-DET and DAGM keep the published test-split values from `TABLE_CNN_ClassificationBenchmark_All.csv` (PyTorch).
+- `accuracy_detection.csv`: NEU-DET and DAGM keep the published test-split values from `yolo_test_results.csv` (PyTorch).
+- Both accuracy tables: the published KSDD2 rows are replaced by `ksdd2_clean_rescore.csv` rows labelled "clean subset" (classifiers ONNX FP32, detectors PyTorch).
+- Both accuracy tables: test-set sizes added with the source of each count; NEU-DET classification has 805 samples from 233 images.
+- KSDD2 detection `f1` on the clean subset is calculated here from precision and recall.
+- `latency.csv`: built from `performance_all_models.csv`, with `timing_scope` = `end_to_end` (YOLO PyTorch) or `model_only` (ONNX, TFLite); do not compare across scopes (finding 7).
+- `latency.csv`: 6 YOLO TFLite rows removed because they timed the wrong file (finding 1).
+- `latency.csv`: energy is named `cpu_time_proxy_wh_per_1000`; it is a CPU-time proxy, not a power measurement, and depends on thread count (finding 6).
+- `latency.csv`: failed ONNX INT8 timings stay as `error` rows with no latency (finding 5).
+- Format key `onnx` is normalised to `onnx_fp32` (finding 8).
+- `yolo_local_conf025.csv`: 4 model names written as `int8` (DAGM and KSDD2) are re-derived from `model_path`.
+- `yolo_local_conf025.csv`: KSDD2 rows are then left out, because KSDD2 accuracy comes only from the clean-subset re-score.
+- `yolo_local_conf025.csv`: YOLO TFLite rows removed; the values use a 0.25 confidence cut and are not ranked (finding 2).
+- Ranking input: a row is ranked only if its accuracy was measured in that format; 15 latency rows are left out and listed in `ranking_excluded.csv`.
+- `yolo_onnx_validation.csv`: YOLO ONNX FP32 exports and `.pt` weights validated under identical settings (conf 0.001, iou 0.7) by `scripts/validate_yolo_onnx.py`; this step runs models, accuracy only.
+- Ranking input: YOLO ONNX FP32 rows are added with the mAP@50 from `yolo_onnx_validation.csv`; PyTorch rows keep the values in `accuracy_detection.csv`.
+- `best_models.csv`: YOLO is ranked separately for `end_to_end` (PyTorch) and `model_only` (ONNX FP32), so it does not pick between the two formats; that needs comparable timing.
+- Ranking input: the PyTorch values rerun in `yolo_onnx_validation.csv` can differ from the published ones; compare ONNX only with the PyTorch column in the same file.
+- Ranking input: NEU-DET and DAGM classifier formats other than PyTorch use `results/tables/cnn_cpu_inference.csv`, whose PyTorch rows match the published values.
+- Ranking input: KSDD2 classifier candidates are ONNX FP32 only.
+- `best_models.csv`: scoring weights and min-max scaling are those of `local_inference/compare_results.py`, which was not changed; scaling is pooled over all datasets.
+- `best_models.csv`: classifier ranking mixes ONNX Runtime and TFLite, which used different thread counts (finding 6).
+- `best_models.csv`: KSDD2 rows rest on small clean subsets and should not be used to prefer one model.
+- NEU-DET results cover 5 of its 6 classes (finding 3).
+<!-- corrected-tables:end -->

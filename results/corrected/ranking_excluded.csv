@@ -1,0 +1,16 @@
+pipeline,dataset,model,format,reason
+yolo,NEU-DET,yolov8n,onnx_int8,only measured at conf 0.25 (ERRATA finding 2)
+yolo,NEU-DET,yolov8s,onnx_int8,only measured at conf 0.25 (ERRATA finding 2)
+yolo,DAGM,yolov8n,onnx_int8,only measured at conf 0.25 (ERRATA finding 2)
+yolo,DAGM,yolov8s,onnx_int8,only measured at conf 0.25 (ERRATA finding 2)
+yolo,KSDD2,yolov8n,onnx_int8,no clean-subset accuracy for this format
+yolo,KSDD2,yolov8s,onnx_int8,no clean-subset accuracy for this format
+cnn,KSDD2,resnet50,onnx_int8,no clean-subset accuracy for this format
+cnn,KSDD2,resnet50,tflite_fp32,no clean-subset accuracy for this format
+cnn,KSDD2,resnet50,tflite_int8,no clean-subset accuracy for this format
+cnn,KSDD2,efficientnet_b0,onnx_int8,no clean-subset accuracy for this format
+cnn,KSDD2,efficientnet_b0,tflite_fp32,no clean-subset accuracy for this format
+cnn,KSDD2,efficientnet_b0,tflite_int8,no clean-subset accuracy for this format
+cnn,KSDD2,mobilenet_v3_large,onnx_int8,no clean-subset accuracy for this format
+cnn,KSDD2,mobilenet_v3_large,tflite_fp32,no clean-subset accuracy for this format
+cnn,KSDD2,mobilenet_v3_large,tflite_int8,no clean-subset accuracy for this format

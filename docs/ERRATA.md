@@ -62,7 +62,11 @@ Paths: `local/` means `results/tables/`, `colab/` means `results/Colab_results/r
 
 - **Problem:** `compare_results.py` merges on format name, but the accuracy CSV says `onnx` and the latency and energy CSVs say `onnx_fp32`. DAGM and KSDD2 INT8 rows were parsed as model `int8`.
 - **Affects:** ONNX rows have no latency, so `local/best_models_summary.csv` picks PyTorch for detection.
-- **Correction:** disregard the YOLO ranking until the keys are normalised and the CSV aggregation is rerun.
+- **Correction:** disregard the YOLO ranking in `local/best_models_summary.csv`; use `results/corrected/best_models.csv`.
+- **Done:** keys are normalised, model names are re-derived and the ranking is rerun (`scripts/build_corrected_tables.py`). `compare_results.py` and the original CSVs are unchanged.
+- **Done:** the six YOLO ONNX FP32 exports were validated next to their `.pt` weights at confidence 0.001 and IoU 0.7. mAP@50, mAP@50-95, precision and recall agree to four decimals (`results/corrected/yolo_onnx_validation.csv`). KSDD2 uses the 101 labelled clean-subset images.
+- **Note:** in that run, PyTorch mAP on NEU-DET and DAGM differs slightly from the published values (`colab/yolo_test_results.csv`); precision and recall match. The cause has not been checked.
+- **Open:** which format ranks best for YOLO. ONNX and PyTorch are ranked separately because their timings cover different work (finding 7).
 
 ### 9. Medium: CNN "TensorRT FP16" timings are not verified as TensorRT FP16
 

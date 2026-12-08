@@ -1,0 +1,55 @@
+type,dataset,model,format,timing_scope,status,mean_ms,std_ms,p50_ms,p95_ms,fps,load_ms,size_mb,cpu_time_proxy_wh_per_1000,avg_cpu_pct,error
+yolo,NEU-DET,yolov8n,pytorch,end_to_end,ok,55.67,2.79,55.84,59.33,18.0,48.1,6.26,0.33939,67.0,
+yolo,NEU-DET,yolov8n,onnx_fp32,model_only,ok,37.91,2.39,38.31,40.48,26.4,109.8,12.31,0.242,83.0,
+yolo,NEU-DET,yolov8n,onnx_int8,model_only,error,,,,,,,3.4,2.03355,83.9,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+yolo,NEU-DET,yolov8s,pytorch,end_to_end,ok,161.62,13.61,165.63,177.81,6.2,40.7,22.53,0.82304,67.8,
+yolo,NEU-DET,yolov8s,onnx_fp32,model_only,ok,131.0,51.03,112.6,209.07,7.6,222.4,44.8,0.61755,83.6,
+yolo,NEU-DET,yolov8s,onnx_int8,model_only,error,,,,,,,11.54,5.40586,84.9,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+yolo,DAGM,yolov8n,pytorch,end_to_end,ok,69.36,3.01,69.82,73.58,14.4,29.6,6.25,0.14617,66.0,
+yolo,DAGM,yolov8n,onnx_fp32,model_only,ok,43.64,1.29,43.66,45.74,22.9,133.9,12.31,0.10237,80.6,
+yolo,DAGM,yolov8n,onnx_int8,model_only,error,,,,,,,3.4,0.95826,83.2,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+yolo,DAGM,yolov8s,pytorch,end_to_end,ok,181.93,4.53,181.6,189.55,5.5,29.0,22.52,0.40141,66.5,
+yolo,DAGM,yolov8s,onnx_fp32,model_only,ok,132.71,5.43,131.74,143.16,7.5,195.2,44.79,0.33653,82.8,
+yolo,DAGM,yolov8s,onnx_int8,model_only,error,,,,,,,11.53,3.0949,83.8,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+yolo,KSDD2,yolov8n,pytorch,end_to_end,ok,80.36,2.96,80.53,84.67,12.4,28.3,6.25,0.16089,65.9,
+yolo,KSDD2,yolov8n,onnx_fp32,model_only,ok,52.19,1.48,52.11,54.07,19.2,122.7,12.31,0.12506,81.3,
+yolo,KSDD2,yolov8n,onnx_int8,model_only,error,,,,,,,3.4,0.96704,83.3,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+yolo,KSDD2,yolov8s,pytorch,end_to_end,ok,200.22,7.35,198.34,214.07,5.0,33.9,22.52,0.49812,66.9,
+yolo,KSDD2,yolov8s,onnx_fp32,model_only,ok,142.15,2.61,141.76,146.48,7.0,218.3,44.79,0.41942,82.9,
+yolo,KSDD2,yolov8s,onnx_int8,model_only,error,,,,,,,11.53,3.79034,83.5,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/model.0/conv/Conv_quant'
+cnn,NEU-DET,resnet50,onnx_fp32,model_only,ok,33.79,1.02,33.71,35.56,29.6,303.9,94.17,0.10383,81.3,
+cnn,NEU-DET,resnet50,onnx_int8,model_only,error,,,,,,,23.75,1.16875,83.2,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_753_quant'
+cnn,NEU-DET,resnet50,tflite_fp32,model_only,ok,83.58,3.38,82.95,89.65,12.0,120.4,94.0,0.03237,9.8,
+cnn,NEU-DET,resnet50,tflite_int8,model_only,ok,28.71,0.84,28.6,30.23,34.8,29.7,23.92,0.01002,8.5,
+cnn,NEU-DET,efficientnet_b0,onnx_fp32,model_only,ok,9.78,0.68,9.83,10.57,102.2,69.7,16.53,0.02519,74.0,
+cnn,NEU-DET,efficientnet_b0,onnx_int8,model_only,error,,,,,,,4.54,0.37431,82.8,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_778_quant'
+cnn,NEU-DET,efficientnet_b0,tflite_fp32,model_only,ok,12.81,0.7,12.69,13.82,78.1,16.3,16.03,0.00478,9.2,
+cnn,NEU-DET,efficientnet_b0,tflite_int8,model_only,ok,46.01,1.6,45.54,49.25,21.7,8.2,4.53,0.01643,8.8,
+cnn,NEU-DET,mobilenet_v3_large,onnx_fp32,model_only,ok,5.37,0.43,5.48,5.89,186.1,62.4,17.1,0.0117,67.1,
+cnn,NEU-DET,mobilenet_v3_large,onnx_int8,model_only,error,,,,,,,4.5,0.20998,82.3,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_671_quant'
+cnn,NEU-DET,mobilenet_v3_large,tflite_fp32,model_only,ok,6.08,0.36,5.97,6.84,164.6,17.6,16.83,0.00214,8.1,
+cnn,NEU-DET,mobilenet_v3_large,tflite_int8,model_only,ok,20.87,0.52,20.71,21.77,47.9,7.6,4.53,0.00837,9.6,
+cnn,DAGM,resnet50,onnx_fp32,model_only,ok,33.98,1.16,33.82,35.99,29.4,279.7,94.15,0.1077,81.1,
+cnn,DAGM,resnet50,onnx_int8,model_only,error,,,,,,,23.74,1.23025,83.5,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_753_quant'
+cnn,DAGM,resnet50,tflite_fp32,model_only,ok,82.75,2.1,82.57,86.21,12.1,123.4,93.97,0.05117,15.8,
+cnn,DAGM,resnet50,tflite_int8,model_only,ok,28.67,0.96,28.51,30.5,34.9,29.7,23.91,0.01206,10.2,
+cnn,DAGM,efficientnet_b0,onnx_fp32,model_only,ok,9.84,0.57,9.9,10.55,101.6,70.6,16.52,0.02635,75.6,
+cnn,DAGM,efficientnet_b0,onnx_int8,model_only,error,,,,,,,4.54,0.37532,82.6,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_778_quant'
+cnn,DAGM,efficientnet_b0,tflite_fp32,model_only,ok,12.61,0.59,12.52,13.74,79.3,16.7,16.02,0.00563,11.0,
+cnn,DAGM,efficientnet_b0,tflite_int8,model_only,ok,45.55,0.89,45.51,46.99,22.0,8.7,4.52,0.01871,10.0,
+cnn,DAGM,mobilenet_v3_large,onnx_fp32,model_only,ok,5.34,0.5,5.48,5.9,187.3,63.5,17.08,0.01142,66.3,
+cnn,DAGM,mobilenet_v3_large,onnx_int8,model_only,error,,,,,,,4.49,0.20894,82.2,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_671_quant'
+cnn,DAGM,mobilenet_v3_large,tflite_fp32,model_only,ok,6.11,0.41,5.98,6.99,163.6,18.1,16.82,0.00201,7.9,
+cnn,DAGM,mobilenet_v3_large,tflite_int8,model_only,ok,20.89,0.66,20.73,21.93,47.9,7.3,4.52,0.00935,10.8,
+cnn,KSDD2,resnet50,onnx_fp32,model_only,ok,33.83,1.16,33.78,35.64,29.6,270.9,94.15,0.12592,88.7,
+cnn,KSDD2,resnet50,onnx_int8,model_only,error,,,,,,,23.74,1.18247,83.4,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_753_quant'
+cnn,KSDD2,resnet50,tflite_fp32,model_only,ok,83.19,2.13,83.06,86.64,12.0,120.9,93.97,0.02912,9.0,
+cnn,KSDD2,resnet50,tflite_int8,model_only,ok,28.77,0.95,28.66,30.42,34.8,30.2,23.91,0.01009,8.5,
+cnn,KSDD2,efficientnet_b0,onnx_fp32,model_only,ok,9.93,0.79,9.99,10.89,100.7,68.3,16.52,0.0239,72.3,
+cnn,KSDD2,efficientnet_b0,onnx_int8,model_only,error,,,,,,,4.54,0.35936,82.8,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_778_quant'
+cnn,KSDD2,efficientnet_b0,tflite_fp32,model_only,ok,12.52,0.65,12.38,13.9,79.9,16.8,16.02,0.00417,8.4,
+cnn,KSDD2,efficientnet_b0,tflite_int8,model_only,ok,45.71,1.03,45.62,47.26,21.9,7.8,4.52,0.01656,9.1,
+cnn,KSDD2,mobilenet_v3_large,onnx_fp32,model_only,ok,5.35,0.43,5.49,5.9,186.8,65.3,17.08,0.01018,62.5,
+cnn,KSDD2,mobilenet_v3_large,onnx_int8,model_only,error,,,,,,,4.49,0.20379,82.2,[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_Conv_671_quant'
+cnn,KSDD2,mobilenet_v3_large,tflite_fp32,model_only,ok,6.04,0.42,5.9,7.01,165.5,17.9,16.82,0.00193,7.7,
+cnn,KSDD2,mobilenet_v3_large,tflite_int8,model_only,ok,20.91,0.51,20.81,21.81,47.8,6.8,4.52,0.00858,10.0,
