@@ -1,0 +1,11 @@
+task,model,subset,n_images,n_defective,accuracy,f1_macro,defective_precision,defective_recall,true_def_pred_def,true_def_pred_ok,true_ok_pred_def,true_ok_pred_ok,accuracy_ci95_low,accuracy_ci95_high,defective_recall_ci95_low,defective_recall_ci95_high,n_without_label_file,n_boxes,map50,map50_95,precision,recall
+classification,resnet50,clean,136,17,0.9485,0.8905,0.75,0.8824,15,2,5,114,0.9044,0.9779,0.6875,1.0,,,,,,
+classification,resnet50,clean_without_val,131,17,0.9466,0.8898,0.75,0.8824,15,2,5,109,0.9008,0.9847,0.7,1.0,,,,,,
+classification,efficientnet_b0,clean,136,17,0.9118,0.8373,0.5926,0.9412,16,1,11,108,0.8676,0.9559,0.8,1.0,,,,,,
+classification,efficientnet_b0,clean_without_val,131,17,0.9084,0.8361,0.5926,0.9412,16,1,11,103,0.855,0.9542,0.7997,1.0,,,,,,
+classification,mobilenet_v3_large,clean,136,17,0.9265,0.8592,0.64,0.9412,16,1,9,110,0.8824,0.9632,0.8095,1.0,,,,,,
+classification,mobilenet_v3_large,clean_without_val,131,17,0.9237,0.8582,0.64,0.9412,16,1,9,105,0.8779,0.9618,0.8,1.0,,,,,,
+detection,yolov8n,clean,101,11,,,,,,,,,,,,,0,11,0.5502,0.2472,0.704,0.5455
+detection,yolov8n,clean_without_val,97,11,,,,,,,,,,,,,0,11,0.5502,0.2472,0.704,0.5455
+detection,yolov8s,clean,101,11,,,,,,,,,,,,,0,11,0.541,0.2631,0.572,0.6364
+detection,yolov8s,clean_without_val,97,11,,,,,,,,,,,,,0,11,0.541,0.2631,0.572,0.6364

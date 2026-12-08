@@ -1,0 +1,7 @@
+source,files,full_test_images,full_test_images_found,clean_images,clean_images_found
+datasets/KSDD2/labels/train.cache,4667,501,365,136,0
+datasets/KSDD2/images/train,2805,501,90,136,0
+datasets/KSDD2/classification/train,2500,501,37,136,0
+datasets/KSDD2/labels/val.cache,545,501,5,136,5
+datasets/KSDD2/images/val,545,501,5,136,5
+datasets/KSDD2/classification/val,545,501,5,136,5

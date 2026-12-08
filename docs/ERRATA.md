@@ -76,12 +76,39 @@ Paths: `local/` means `results/tables/`, `colab/` means `results/Colab_results/r
 - **Affects:** "end-to-end under 100 ms" holds only for YOLOv8n in PyTorch on DAGM and KSDD2. On NEU-DET, YOLOv8n takes 104 to 157 ms in PyTorch and 361 to 666 ms in ONNX FP32. With YOLOv8s the ranges are 219 to 341 ms and 725 to 1,000 ms (`local/combined_pipeline_results.csv`). Two runtimes competing for cores is a probable cause of the ONNX slowdown.
 - **Correction:** these are speed figures only, with no accuracy behind them. Report latency per stage.
 
-## Open leakage checks
+## Leakage checks
 
-No leakage was found in the code. Two checks need the original data:
+No leakage was found in the code. Two checks needed the original data:
 
-- whether the KSDD2 duplicates cross splits (finding 4);
-- why NEU-DET has about 50 more images than 5 classes × 300 would give (1,550 against 1,500).
+- **Done:** whether the KSDD2 duplicates cross splits (finding 4). They do; see below.
+- **Open:** why NEU-DET has about 50 more images than 5 classes × 300 would give (1,550 against 1,500).
+
+### KSDD2: test images leaked into training
+
+365 of 501 test images leaked into YOLO training and at least 37 into classifier training via a second preprocessing run (lowercase file names). Published KSDD2 test scores therefore include images seen in training.
+
+**Evidence:**
+
+- Notebook 01's statistics cell reports 4,667 KSDD2 training images, 498 with boxes. The same cell counts 503 test images; the 501 above are the files in `classification/test`.
+- `results/integrity/ksdd2_clean_test.json` lists the 136 test images (17 defective) used as the clean subset.
+- `results/corrected/ksdd2_leakage_counts.csv` gives the overlap by file name, ignoring case and `(1)` suffixes: 365 in `labels/train.cache` and 37 in `classification/train`.
+
+**5 of the 136 images were in validation**, so they are free of training leakage but not fully held out.
+
+**Clean-subset results** (`results/corrected/ksdd2_clean_rescore.csv`, `subset = clean`; method and limits in `results/corrected/README.md`):
+
+| Classifier | Images (defective) | Accuracy (95% CI) | Macro-F1 | Defective precision | Defective recall (95% CI) |
+|---|---|---|---|---|---|
+| ResNet-50 | 136 (17) | 0.9485 (0.9044 to 0.9779) | 0.8905 | 0.75 | 0.8824 (0.6875 to 1.0) |
+| EfficientNet-B0 | 136 (17) | 0.9118 (0.8676 to 0.9559) | 0.8373 | 0.5926 | 0.9412 (0.8 to 1.0) |
+| MobileNetV3-Large | 136 (17) | 0.9265 (0.8824 to 0.9632) | 0.8592 | 0.64 | 0.9412 (0.8095 to 1.0) |
+
+| Detector | Images (defective) | mAP@50 | mAP@50-95 | Precision | Recall |
+|---|---|---|---|---|---|
+| YOLOv8n | 101 (11) | 0.5502 | 0.2472 | 0.704 | 0.5455 |
+| YOLOv8s | 101 (11) | 0.541 | 0.2631 | 0.572 | 0.6364 |
+
+Detection covers 101 images because 35 of the 136 have no label file in `labels/test`. No confidence intervals were computed for the detection metrics. The samples are small, so do not rank models on these figures.
 
 ## Smaller mismatches between thesis, README and code
 

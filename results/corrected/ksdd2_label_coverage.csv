@@ -1,0 +1,5 @@
+set,class,images,with_label,without_label
+full_test,defective,54,38,16
+full_test,non_defective,447,345,102
+clean,defective,17,11,6
+clean,non_defective,119,90,29

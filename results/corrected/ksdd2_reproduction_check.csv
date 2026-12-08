@@ -1,0 +1,23 @@
+model,metric,check_set,n_images_here,rerun,published,published_source,difference,n_without_label_file
+resnet50,test_accuracy,classification/test,501,0.9721,0.9721,results/Colab_results/results/tables/cnn_test_results.csv,-0.0,
+resnet50,test_f1_macro,classification/test,501,0.9328,0.9328,results/Colab_results/results/tables/cnn_test_results.csv,-0.0,
+efficientnet_b0,test_accuracy,classification/test,501,0.9261,0.9261,results/Colab_results/results/tables/cnn_test_results.csv,0.0,
+efficientnet_b0,test_f1_macro,classification/test,501,0.8436,0.8436,results/Colab_results/results/tables/cnn_test_results.csv,-0.0,
+mobilenet_v3_large,test_accuracy,classification/test,501,0.9381,0.9381,results/Colab_results/results/tables/cnn_test_results.csv,0.0,
+mobilenet_v3_large,test_f1_macro,classification/test,501,0.8673,0.8673,results/Colab_results/results/tables/cnn_test_results.csv,0.0,
+yolov8n,map50,images/test as on disk,250,0.2598,0.6673,results/Colab_results/results/tables/yolo_test_results.csv,-0.4075,118
+yolov8n,map50_95,images/test as on disk,250,0.1363,0.3552,results/Colab_results/results/tables/yolo_test_results.csv,-0.2189,118
+yolov8n,precision,images/test as on disk,250,0.3589,0.7466,results/Colab_results/results/tables/yolo_test_results.csv,-0.3877,118
+yolov8n,recall,images/test as on disk,250,0.625,0.6481,results/Colab_results/results/tables/yolo_test_results.csv,-0.0231,118
+yolov8n,map50,classification/test images that have a label,383,0.654,0.6673,results/Colab_results/results/tables/yolo_test_results.csv,-0.0133,0
+yolov8n,map50_95,classification/test images that have a label,383,0.3632,0.3552,results/Colab_results/results/tables/yolo_test_results.csv,0.008,0
+yolov8n,precision,classification/test images that have a label,383,0.7311,0.7466,results/Colab_results/results/tables/yolo_test_results.csv,-0.0155,0
+yolov8n,recall,classification/test images that have a label,383,0.6443,0.6481,results/Colab_results/results/tables/yolo_test_results.csv,-0.0038,0
+yolov8s,map50,images/test as on disk,250,0.239,0.6422,results/Colab_results/results/tables/yolo_test_results.csv,-0.4032,118
+yolov8s,map50_95,images/test as on disk,250,0.112,0.3417,results/Colab_results/results/tables/yolo_test_results.csv,-0.2297,118
+yolov8s,precision,images/test as on disk,250,0.2932,0.6447,results/Colab_results/results/tables/yolo_test_results.csv,-0.3515,118
+yolov8s,recall,images/test as on disk,250,0.625,0.7055,results/Colab_results/results/tables/yolo_test_results.csv,-0.0805,118
+yolov8s,map50,classification/test images that have a label,383,0.6479,0.6422,results/Colab_results/results/tables/yolo_test_results.csv,0.0057,0
+yolov8s,map50_95,classification/test images that have a label,383,0.3373,0.3417,results/Colab_results/results/tables/yolo_test_results.csv,-0.0044,0
+yolov8s,precision,classification/test images that have a label,383,0.6521,0.6447,results/Colab_results/results/tables/yolo_test_results.csv,0.0074,0
+yolov8s,recall,classification/test images that have a label,383,0.6907,0.7055,results/Colab_results/results/tables/yolo_test_results.csv,-0.0148,0
