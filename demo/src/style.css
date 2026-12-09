@@ -1,0 +1,36 @@
+:root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 68rem; padding: 0 1rem 2rem; }
+h1 { margin-bottom: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.panel { border: 1px solid #8886; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+button { font: inherit; padding: .35rem .9rem; cursor: pointer; }
+button:disabled { cursor: default; }
+button[aria-pressed="true"] { outline: 2px solid #2f81f7; font-weight: 600; }
+.muted { opacity: .75; font-size: .85rem; }
+.warning { color: #d97706; }
+progress { width: 14rem; margin-right: .5rem; }
+.strip { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .5rem; }
+.strip button { flex: none; padding: 2px; }
+.strip img { display: block; width: 72px; height: 72px; }
+.drop { display: block; border: 2px dashed #8888; border-radius: 8px; padding: .75rem; text-align: center; cursor: pointer; }
+.drop.over { border-color: #2f81f7; }
+.drop input { display: block; margin: .25rem auto 0; }
+.view { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 44rem) { .view { grid-template-columns: 1fr; } }
+canvas { width: 100%; height: auto; background: #8882; }
+.view label { display: block; margin: .4rem 0; }
+.view label[hidden] { display: none; }
+.field input { display: block; width: 100%; max-width: 18rem; }
+.gate { display: flex; align-items: center; gap: .5rem; }
+.lamp { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #8886; }
+.lamp.pass { background: #16a34a; box-shadow: 0 0 8px #16a34a; }
+.lamp.reject { background: #dc2626; box-shadow: 0 0 8px #dc2626; }
+.verdict { font-size: 2rem; font-weight: 700; margin: .25rem 0 0; }
+table { border-collapse: collapse; width: 100%; max-width: 18rem; margin-top: .75rem; }
+caption { text-align: left; font-weight: 600; }
+td { border-bottom: 1px solid #8884; padding: .1rem 0; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.stats { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.stats dt { font-size: .8rem; opacity: .75; }
+.stats dd { margin: 0; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
