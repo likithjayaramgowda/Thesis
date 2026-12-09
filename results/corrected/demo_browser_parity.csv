@@ -1,0 +1,7 @@
+dataset,provider,browser,n_images,n_expected_boxes,n_matched_boxes,min_iou,max_confidence_diff,max_class_probability_diff,n_failures
+NEU-DET,wasm,chromium 159.0.8154.6,16,33,33,0.999957,0.000001,0.000005,0
+DAGM,wasm,chromium 159.0.8154.6,16,8,8,0.999977,0.000001,0.000001,0
+KSDD2,wasm,chromium 159.0.8154.6,16,7,7,0.999928,0.000001,0.000002,0
+NEU-DET,default:wasm,chromium 159.0.8154.6,16,33,33,0.999957,0.000001,0.000005,0
+DAGM,default:wasm,chromium 159.0.8154.6,16,8,8,0.999977,0.000001,0.000001,0
+KSDD2,default:wasm,chromium 159.0.8154.6,16,7,7,0.999928,0.000001,0.000002,0

@@ -1,0 +1,5 @@
+step,images,n_images,max_abs_difference,opencv
+letterbox,samples,48,0,5.1.0
+classifier_input,samples,48,0,5.1.0
+letterbox,synthetic shapes,8,0,5.1.0
+classifier_input,synthetic shapes,8,0,5.1.0

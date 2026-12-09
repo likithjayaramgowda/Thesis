@@ -139,3 +139,9 @@ Written by `scripts/build_corrected_tables.py` from existing CSVs; that script r
 <!-- corrected-tables:end -->
 
 `demo_preprocessing_check.csv` (written by `tools/check_demo_preprocessing.py`) confirms that the demo classifier preprocessing gives the same input tensors as notebook 03 and reproduces the MobileNetV3-Large accuracy: published values for NEU-DET and DAGM, clean-subset value for KSDD2.
+
+Three files added for the browser demo in `demo/`. They compare the browser code with the Python code of `tools/make_demo_fixtures.py`; none of them is a new accuracy measurement and no earlier file changed.
+
+- `demo_preprocessing_parity.csv` (written by `demo/tests/unit/letterbox.test.ts`): largest absolute difference between the TypeScript and Python input tensors, starting from the same decoded pixels, for the 48 demo samples and 8 random images of other shapes.
+- `demo_browser_parity.csv` (written by `demo/tests/e2e/parity.spec.ts`): every fixture image run in headless Chromium and compared with the fixtures. These rows ran on WebAssembly.
+- `demo_browser_parity_webgpu.csv` (same test with `PW_GPU=1`): WebGPU on one machine (Intel Iris Xe, Linux, GPU force-enabled). It records one run, in which DAGM failed. The failure is intermittent, so other runs give other rows.

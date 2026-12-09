@@ -1,0 +1,4 @@
+dataset,provider,browser,n_images,n_expected_boxes,n_matched_boxes,min_iou,max_confidence_diff,max_class_probability_diff,n_failures
+NEU-DET,webgpu,chromium 159.0.8154.6,16,33,33,0.999956,0.000001,0.000001,0
+DAGM,webgpu,chromium 159.0.8154.6,16,8,8,0.999978,0.000001,0.461996,2
+KSDD2,webgpu,chromium 159.0.8154.6,16,7,7,0.999928,0.000001,0.000002,0
