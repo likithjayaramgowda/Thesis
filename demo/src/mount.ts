@@ -61,8 +61,9 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   const gpuToggle = $<HTMLInputElement>('gpu');
   const track = $('samples');
   const viewport = $('viewport');
+  const panel = $('panel');
   const threshold = () => Number(conf.value);
-  const cleanups: (() => void)[] = [mountGuide($('guide'), links)];
+  const cleanups: (() => void)[] = [mountGuide($('guide'), $<HTMLButtonElement>('guide-toggle'), $('shell'), links)];
   const listen = <K extends keyof DocumentEventMap>(target: Document | HTMLElement, type: K, fn: (e: DocumentEventMap[K]) => void) => {
     target.addEventListener(type, fn as EventListener);
     cleanups.push(() => target.removeEventListener(type, fn as EventListener));
@@ -83,8 +84,8 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   let latest = 0;
   let shown: Shown | null = null;
   let destroyed = false;
-  let line: { records: LineRecord[]; done: number[]; running: boolean; byFile: Map<string, LineRecord> } =
-    { records: [], done: [], running: false, byFile: new Map() };
+  let line: { records: LineRecord[]; done: number[]; running: boolean; finished: boolean; byFile: Map<string, LineRecord> } =
+    { records: [], done: [], running: false, finished: false, byFile: new Map() };
 
   const sampleUrl = (ds: Dataset, file: string) => new URL(`${basePath}samples/${ds}/${file}`, location.href).href;
   const status = (text: string) => { $('status').textContent = text; };
@@ -92,6 +93,39 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     const message = error instanceof Error ? error.message : String(error);
     if (message !== 'cancelled') status(`Error: ${message}`);
   };
+
+  // ---- background: paused while the models run, so it never competes with the latency numbers ----
+
+  let inflight = 0;
+  let loadingModels = false;
+  const glow = $('glow');
+  let glowRaf = 0;
+  const glowAt = { x: 0, y: 0, tx: 0, ty: 0 };
+  const placeGlow = () => { glow.style.transform = `translate(${glowAt.x.toFixed(1)}px, ${glowAt.y.toFixed(1)}px)`; };
+  const working = () => inflight > 0 || line.running || loadingModels;
+  function syncWorking() {
+    const busy = working();
+    root.dataset.working = String(busy);
+    if (busy && glowRaf) { cancelAnimationFrame(glowRaf); glowRaf = 0; }
+  }
+  function glowTick() {
+    glowAt.x += (glowAt.tx - glowAt.x) * 0.12;
+    glowAt.y += (glowAt.ty - glowAt.y) * 0.12;
+    placeGlow();
+    const settled = Math.abs(glowAt.tx - glowAt.x) < 0.5 && Math.abs(glowAt.ty - glowAt.y) < 0.5;
+    glowRaf = settled || working() || reducedMotion() ? 0 : requestAnimationFrame(glowTick); // stops when it has caught up
+  }
+  listen(root, 'pointermove', (e) => {
+    if (reducedMotion()) return;
+    const box = root.getBoundingClientRect();
+    glowAt.tx = (e as PointerEvent).clientX - box.left;
+    glowAt.ty = (e as PointerEvent).clientY - box.top;
+    if (!glowRaf && !working()) glowRaf = requestAnimationFrame(glowTick);
+  });
+  glowAt.x = glowAt.tx = root.clientWidth * 0.3;
+  glowAt.y = glowAt.ty = 120;
+  placeGlow();
+  cleanups.push(() => cancelAnimationFrame(glowRaf));
 
   // ---- scan line ----
 
@@ -123,6 +157,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       button.setAttribute('aria-pressed', String(button.dataset.ds === next));
     }
     $('crops-field').hidden = next !== 'NEU-DET';
+    $('neu-note').hidden = next !== 'NEU-DET';
     crops.checked = false;
     $('count-note').textContent = next === 'NEU-DET'
       ? 'NEU-DET has no defect-free images: an image is flagged when a box passes the threshold, and missed when none does.'
@@ -150,13 +185,16 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       bar.parentElement!.querySelector('span')!.textContent = p.cached ? 'from cache' : `${Math.round((100 * p.loaded) / p.total)}%`;
     }, wantedProvider(), forceProvider !== undefined, modelBase);
 
+    loadingModels = true;
+    syncWorking();
     const response = await fetch(`${basePath}samples/${next}.json`);
     const json = await response.json();
     if (mine !== generation) return;
     samples = json.images;
     renderStrip(next);
 
-    const info = await loading;
+    let info: Awaited<typeof loading>;
+    try { info = await loading; } finally { if (mine === generation) { loadingModels = false; syncWorking(); } }
     if (mine !== generation) return;
     ready = true;
     runButton.disabled = false;
@@ -198,8 +236,13 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       const stamp = p.querySelector<HTMLElement>('.sdi-part-stamp')!;
       if (!record || !dataset) { stamp.textContent = ''; delete p.dataset.stamp; continue; }
       const flagged = verdict(dataset, record, threshold()).flagged;
-      stamp.textContent = flagged ? 'FAIL' : 'PASS';
-      p.dataset.stamp = flagged ? 'fail' : 'pass';
+      if (dataset === 'NEU-DET') { // every image has a defect: the stamp is the gate, not a PASS or FAIL
+        stamp.textContent = flagged ? 'REJECT' : 'OPEN';
+        p.dataset.stamp = flagged ? 'fail' : 'open';
+      } else {
+        stamp.textContent = flagged ? 'FAIL' : 'PASS';
+        p.dataset.stamp = flagged ? 'fail' : 'pass';
+      }
     }
   }
 
@@ -214,6 +257,8 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     const forGeneration = generation;
     const cropsAt = cropThreshold();
     scanStart();
+    inflight++;
+    syncWorking();
     try {
       const blob = source.blob ?? await (await fetch(source.url!)).blob();
       const [result, picture] = await Promise.all([inference.run(source, cropsAt), createImageBitmap(blob)]);
@@ -224,6 +269,8 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       renderResult();
       return result;
     } finally {
+      inflight--;
+      syncWorking();
       if (mine === latest) scanStop();
     }
   }
@@ -290,6 +337,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       $('gate').textContent = 'Reject gate: idle';
       $('verdict').textContent = '–';
       $('verdict').dataset.state = 'idle';
+      panel.dataset.state = 'idle';
       stamp.textContent = '';
       delete stamp.dataset.state;
       $('reason').textContent = $('crop-note').textContent = '';
@@ -310,26 +358,48 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     const visible = result.detections.filter((d) => d.confidence >= threshold());
     for (const d of visible) {
       const crop = d.crop && crops.checked ? ` | crop: ${d.crop.label} ${d.crop.probability.toFixed(2)}` : '';
-      drawBox(ctx, d.box, k, css('--demo-accent', '#ffb000'), `${d.className} ${d.confidence.toFixed(2)}${crop}`);
+      // NEU-DET: the classifier names the defect; YOLO only says roughly where.
+      const name = dataset === 'NEU-DET' ? 'approx. location' : d.className;
+      drawBox(ctx, d.box, k, css('--demo-accent', '#ffb000'), `${name} ${d.confidence.toFixed(2)}${crop}`);
     }
 
     const v = verdict(dataset, { boxScores: result.detections.map((d) => d.confidence), clsName: result.classification.className }, threshold());
-    const state = v.flagged ? 'fail' : 'pass';
+    const p = result.classification.probabilities[result.classification.className]!;
+    const neu = dataset === 'NEU-DET';
+    const boxCount = visible.length;
     lamp.className = `sdi-lamp ${v.flagged ? 'reject' : 'pass'}`;
     $('gate').textContent = `Reject gate: ${v.flagged ? 'REJECT' : 'open'}`;
-    $('verdict').textContent = v.label;
-    $('verdict').dataset.state = state;
-    stamp.textContent = v.flagged ? 'FAIL' : 'PASS';
-    stamp.dataset.state = state;
-    const p = result.classification.probabilities[result.classification.className]!;
+    let reason: string;
+    if (neu) {
+      // Every NEU-DET image has a defect: lead with the classifier's defect type, no PASS or FAIL.
+      const kicker = Object.assign(document.createElement('span'), { className: 'sdi-kicker', textContent: 'Defect type:' });
+      const value = Object.assign(document.createElement('span'), { className: 'sdi-type', textContent: result.classification.className });
+      const prob = Object.assign(document.createElement('span'), { className: 'sdi-prob', textContent: `(${p.toFixed(2)})` });
+      $('verdict').replaceChildren(kicker, ' ', value, ' ', prob);
+      $('verdict').dataset.state = 'defect';
+      panel.dataset.state = 'defect';
+      stamp.textContent = '';
+      delete stamp.dataset.state;
+      reason = `Defect type from the classifier. YOLO boxes mark approximate location: ${boxCount} box${boxCount === 1 ? '' : 'es'} at or above ${threshold().toFixed(2)}.`;
+    } else {
+      const state = v.flagged ? 'fail' : 'pass';
+      $('verdict').textContent = v.label;
+      $('verdict').dataset.state = state;
+      panel.dataset.state = state;
+      stamp.textContent = v.flagged ? 'FAIL' : 'PASS';
+      stamp.dataset.state = state;
+      reason = `${v.reason} (probability ${p.toFixed(2)}).`;
+    }
     let truthText = '';
     if (showTruth.checked) {
       truthText = truth === null ? ' No ground truth for uploads.'
         : truth.length ? ` Ground truth: ${truth.length} box(es), ${[...new Set(truth.map((t) => t.class))].join(', ')}.`
           : ' Ground truth: no defect.';
     }
-    $('reason').textContent = `${v.reason} (probability ${p.toFixed(2)}).${truthText}`;
-    canvas.setAttribute('aria-label', `${dataset} image ${shown.name} with ${visible.length} predicted box${visible.length === 1 ? '' : 'es'} at or above ${threshold().toFixed(2)}. Verdict: ${v.flagged ? 'FAIL' : 'PASS'}.`);
+    $('reason').textContent = `${reason}${truthText}`;
+    canvas.setAttribute('aria-label', neu
+      ? `${dataset} image ${shown.name}. Defect type ${result.classification.className}, probability ${p.toFixed(2)}. ${boxCount} box${boxCount === 1 ? '' : 'es'} mark the approximate location at or above ${threshold().toFixed(2)}.`
+      : `${dataset} image ${shown.name} with ${boxCount} predicted box${boxCount === 1 ? '' : 'es'} at or above ${threshold().toFixed(2)}. Verdict: ${v.flagged ? 'FAIL' : 'PASS'}.`);
 
     const unclassified = crops.checked && visible.some((d) => !d.crop);
     $('crop-note').textContent = unclassified ? 'Some boxes have no crop label: pick the image again to classify them.' : '';
@@ -340,8 +410,9 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   // ---- run line ----
 
   function resetLine() {
-    line = { records: [], done: [], running: false, byFile: new Map() };
+    line = { records: [], done: [], running: false, finished: false, byFile: new Map() };
     root.dataset.line = 'idle';
+    $('summary').hidden = true;
     renderLine();
   }
 
@@ -349,6 +420,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     line.running = false;
     runButton.textContent = 'Run line';
     root.dataset.line = 'idle';
+    syncWorking();
   }
 
   function achievedRate(done: number[]) {
@@ -373,24 +445,43 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     show('s-flagged', counts.flagged);
     show('s-missed', counts.missed);
     show('s-false', counts.falseAlarms);
+    if (line.finished) renderSummary(counts, totals);
     const target = Number(rate.value);
     $('keep-up').textContent = line.done.length > 3 && fps < target * 0.95
       ? `This device does not keep up: ${fps.toFixed(1)} of ${target} images/s achieved.` : '';
   }
 
+  /** The card over the belt after a complete pass. Whole-run rate: first to last completed image. */
+  function renderSummary(counts: ReturnType<typeof lineCounts>, totals: number[]) {
+    const done = line.done;
+    const rateAll = done.length > 1 ? ((done.length - 1) * 1000) / (done.at(-1)! - done[0]!) : NaN;
+    const fmt = (v: number, digits = 1) => (Number.isFinite(v) ? v.toFixed(digits) : '–');
+    $('sum-flagged-label').textContent = dataset === 'NEU-DET' ? 'REJECT' : 'Flagged';
+    $('sum-inspected').textContent = String(counts.inspected);
+    $('sum-flagged').textContent = String(counts.flagged);
+    $('sum-missed').textContent = String(counts.missed);
+    $('sum-false').textContent = String(counts.falseAlarms);
+    $('sum-fps').textContent = fmt(rateAll);
+    $('sum-p50').textContent = fmt(percentile(totals, 50));
+    $('sum-p95').textContent = fmt(percentile(totals, 95));
+    $('summary').hidden = false;
+  }
+
+  /** One pass over the current dataset's samples, then it stops by itself. */
   async function runLine() {
     resetLine();
     const mine = line;
     mine.running = true;
     root.dataset.line = 'running';
     runButton.textContent = 'Stop';
+    syncWorking();
+    const parts = samples;
     let due = performance.now();
-    for (let i = 0; mine.running; i++) {
-      const sample = samples[i % samples.length]!;
-      if (i > 0 && i % samples.length === 0) { mine.byFile.clear(); renderStamps(); } // a new lap: the belt is clear again
+    for (let i = 0; i < parts.length && mine.running; i++) {
+      const sample = parts[i]!;
       centerOnGate(sample.file);
       const result = await inspectSample(sample.file);
-      if (!mine.running || !result) break;
+      if (!mine.running || !result) return;
       const record: LineRecord = {
         boxScores: result.detections.map((d) => d.confidence),
         clsName: result.classification.className,
@@ -401,10 +492,17 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       mine.byFile.set(sample.file, record);
       mine.done.push(performance.now());
       renderLine();
+      if (i === parts.length - 1) break;
       // One image in flight at a time. A slow device starts the next one at once; nothing is queued.
       due = Math.max(due + 1000 / Number(rate.value), performance.now());
       await new Promise((resolve) => setTimeout(resolve, due - performance.now()));
     }
+    if (!mine.running) return; // stopped: the partial counts stay, no summary
+    const hadFocus = document.activeElement === runButton;
+    stopLine();
+    mine.finished = true;
+    renderLine();
+    if (hadFocus) $<HTMLButtonElement>('run-again').focus();
   }
 
   // ---- wiring ----
@@ -452,10 +550,9 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     if (!crops.checked) renderResult();
     else if (lastInput && shown && !line.running) inspectImage(lastInput.source, lastInput.truth, lastInput.name).catch(fail);
   };
-  runButton.onclick = () => {
-    if (line.running) stopLine();
-    else runLine().catch((error) => { stopLine(); fail(error); });
-  };
+  const startLine = () => runLine().catch((error) => { stopLine(); fail(error); });
+  runButton.onclick = () => { if (line.running) stopLine(); else startLine(); };
+  $('run-again').onclick = startLine;
   // Browsers throttle hidden tabs, which would distort the rate and latency.
   listen(document, 'visibilitychange', () => { if (document.hidden) stopLine(); });
 
@@ -494,16 +591,19 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
 }
 
 const template = (neuClasses: number) => `
-<div class="sdi-demo" data-theme="dark" data-line="idle">
+<div class="sdi-demo" data-theme="dark" data-line="idle" data-working="false">
+  <div class="sdi-bg" aria-hidden="true"><div class="sdi-bg-grid"></div><div class="sdi-bg-band"></div><div class="sdi-bg-glow" id="glow"></div></div>
+  <div class="sdi-shell" id="shell">
   <header class="sdi-top">
     <div>
       <h1>Surface defect inspection</h1>
       <p>YOLOv8n and MobileNetV3-L from a master thesis, running in your browser.</p>
     </div>
-    <p class="sdi-privacy"><span class="sdi-dot" aria-hidden="true"></span><span><strong>Images never leave the browser:</strong> there is no server that receives them.</span></p>
+    <div class="sdi-top-side">
+      <p class="sdi-privacy"><span class="sdi-dot" aria-hidden="true"></span><span><strong>Images never leave the browser:</strong> there is no server that receives them.</span></p>
+      <button type="button" class="sdi-guide-btn" id="guide-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="guide">How it works</button>
+    </div>
   </header>
-
-  <section class="sdi-guide" id="guide" aria-label="Guide"></section>
 
   <main class="sdi-console">
     <section class="sdi-rail sdi-left" aria-labelledby="h-dataset">
@@ -529,16 +629,20 @@ const template = (neuClasses: number) => `
           <div class="sdi-stamp" id="stamp" aria-hidden="true"></div>
         </div>
       </div>
-      <label id="drop" class="sdi-drop">Drop an image here, or click to choose one. It stays on this device.
-        <input id="file" type="file" accept="image/*" />
+      <label id="drop" class="sdi-drop">
+        <span>Drop an image here, or</span>
+        <input id="file" class="sdi-file" type="file" accept="image/*" />
+        <span class="sdi-drop-btn">Choose image</span>
+        <span>It stays on this device.</span>
       </label>
     </section>
 
-    <aside class="sdi-rail sdi-right" aria-labelledby="h-result">
+    <aside class="sdi-rail sdi-right" id="panel" data-state="idle" aria-labelledby="h-result">
       <h2 id="h-result" class="sdi-h">Verdict</h2>
-      <div class="sdi-gate"><span id="lamp" class="sdi-lamp" aria-hidden="true"></span><span id="gate">Reject gate: idle</span></div>
       <p id="verdict" class="sdi-verdict" data-state="idle" aria-live="polite">–</p>
       <p id="reason" class="sdi-small sdi-dim"></p>
+      <p id="neu-note" class="sdi-small sdi-dim" hidden>Every NEU-DET image contains a defect. The classifier names it; the boxes only show roughly where.</p>
+      <div class="sdi-gate"><span id="lamp" class="sdi-lamp" aria-hidden="true"></span><span id="gate">Reject gate: idle</span></div>
       <label class="sdi-field">
         <span class="sdi-field-head">Confidence threshold <output id="conf-value" class="sdi-mono">0.25</output></span>
         <input id="conf" class="sdi-range" type="range" min="0.05" max="0.9" step="0.01" value="0.25" />
@@ -571,6 +675,21 @@ const template = (neuClasses: number) => `
       <div class="sdi-belt-wrap">
         <div class="sdi-gate-mark" aria-hidden="true"><span>GATE</span></div>
         <div id="samples" class="sdi-track"></div>
+        <div id="summary" class="sdi-summary" role="region" aria-label="Run summary" hidden>
+          <div class="sdi-summary-card">
+            <h3 class="sdi-summary-title">Run complete</h3>
+            <dl class="sdi-summary-grid">
+              <div><dt>Images inspected</dt><dd id="sum-inspected" class="sdi-mono">0</dd></div>
+              <div><dt id="sum-flagged-label">Flagged</dt><dd id="sum-flagged" class="sdi-mono">0</dd></div>
+              <div><dt>Missed defects</dt><dd id="sum-missed" class="sdi-mono">0</dd></div>
+              <div><dt>False alarms</dt><dd id="sum-false" class="sdi-mono">0</dd></div>
+              <div><dt>Achieved images/s</dt><dd id="sum-fps" class="sdi-mono">–</dd></div>
+              <div><dt>p50 latency (ms)</dt><dd id="sum-p50" class="sdi-mono">–</dd></div>
+              <div><dt>p95 latency (ms)</dt><dd id="sum-p95" class="sdi-mono">–</dd></div>
+            </dl>
+            <button type="button" id="run-again" class="sdi-run">Run again</button>
+          </div>
+        </div>
       </div>
       <dl class="sdi-stats">
         <div><dt>p50 latency (ms)</dt><dd id="s-p50" class="sdi-mono">–</dd></div>
@@ -602,4 +721,6 @@ const template = (neuClasses: number) => `
     </ul>
   </section>
   <footer class="sdi-foot">Likith Jayaram Gowda</footer>
+  </div>
+  <div class="sdi-guide" id="guide" hidden></div>
 </div>`;

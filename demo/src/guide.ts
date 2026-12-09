@@ -34,17 +34,18 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
   const { 'NEU-DET': neu, DAGM: dagm, KSDD2: ksdd2 } = f.datasets;
   const score = (d: typeof neu) => `${d.classifierAccuracy} <span class="sdi-dim">(${d.classifierN})</span>`;
   const map = (d: typeof neu) => `${d.detectorMap50} <span class="sdi-dim">(${d.detectorN})</span>`;
+  const csv = (path: string) => `<a href="${blob(links, path)}"><code>${path}</code></a>`;
   const stage = (name: string, sub: string, kind = '') =>
     `<li class="sdi-flow-step ${kind}"><b>${name}</b><span>${sub}</span></li>`;
 
   return {
     use: `
       <ol class="sdi-steps">
-        <li><b>Pick a dataset</b> in the left rail. Its two models download once and are kept on this device.</li>
-        <li><b>Click a part</b> on the conveyor, or <b>drop your own image</b> on the stage. It is processed here and not uploaded.</li>
-        <li><b>Read the verdict.</b> The stamp, the reject-gate lamp, the boxes on the image and the per-stage latency bars all describe this one image.</li>
-        <li><b>Try Run line.</b> The belt feeds the samples one at a time and stamps each PASS or FAIL, with a live rate and p95 latency.</li>
-        <li><b>Move the confidence threshold.</b> Boxes below it disappear and the verdict and line counts update. The models are not run again.</li>
+        <li><span><b>Pick a dataset</b> in the left rail. Its two models download once and are kept on this device.</span></li>
+        <li><span><b>Click a part</b> on the conveyor, or <b>drop your own image</b> on the stage. It is processed here and not uploaded.</span></li>
+        <li><span><b>Read the verdict.</b> The verdict, the reject-gate lamp, the boxes on the image and the per-stage latency bars all describe this one image.</span></li>
+        <li><span><b>Try Run line.</b> The belt feeds each sample through once and stops by itself. It stamps each part <span class="sdi-when-none">PASS or FAIL (REJECT or OPEN on NEU-DET)</span><span class="sdi-when-neu">REJECT or OPEN</span><span class="sdi-when-other">PASS or FAIL</span>, with a live rate and p95 latency, then shows a summary.</span></li>
+        <li><span><b>Move the confidence threshold.</b> Boxes below it disappear and the verdict and line counts update. The models are not run again.</span></li>
       </ol>`,
     does: `
       <div class="sdi-cols">
@@ -79,7 +80,8 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
           <tr><th scope="row">DAGM</th><td>${dagm.evaluationSet}</td><td>${score(dagm)}</td><td>${map(dagm)}</td></tr>
           <tr><th scope="row">KSDD2</th><td>${ksdd2.evaluationSet}</td><td>${score(ksdd2)}</td><td>${map(ksdd2)}</td></tr>
         </tbody>
-      </table>`,
+      </table>
+      <p class="sdi-why"><b>Why NEU-DET leads with the defect type.</b> Every NEU-DET image contains a defect, and the classifier is the stronger model there (MobileNetV3-L accuracy ${neu.testAccuracy}, ${csv(SOURCES.counts)}), so the verdict panel shows its defect type and no PASS or FAIL. YOLOv8n is weaker there (mAP@50 ${neu.detectorMap50}, ${csv(SOURCES.detector)}), probably because these defects are diffuse textures with no clear edges, so its boxes are shown only as an approximate location.</p>`,
     works: `
       <figure class="sdi-flow-figure">
         <ol class="sdi-flow" aria-label="Pipeline">
@@ -120,36 +122,67 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
   };
 }
 
-export function mountGuide(host: HTMLElement, links: GuideLinks = DEFAULT_LINKS): () => void {
+export function mountGuide(host: HTMLElement, toggle: HTMLButtonElement, shell: HTMLElement, links: GuideLinks = DEFAULT_LINKS): () => void {
   const html = panels(links);
   const footnote = [SOURCES.counts, SOURCES.classifier, SOURCES.detector, SOURCES.leakage, SOURCES.parity, SOURCES.parityWebgpu];
   host.innerHTML = `
-    <button type="button" class="sdi-guide-toggle" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">
-      <span class="sdi-guide-title">How it works</span>
-      <span class="sdi-guide-hint">guide</span>
-      <span class="sdi-chevron" aria-hidden="true"></span>
-    </button>
-    <div class="sdi-guide-body" id="guide-body">
-      <div class="sdi-tabs" role="tablist" aria-label="Guide sections">
-        ${TABS.map((t, i) => `<button type="button" role="tab" class="sdi-tab" id="guide-tab-${t.id}" aria-controls="guide-panel-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.label}</button>`).join('')}
+    <div class="sdi-scrim" data-close></div>
+    <aside class="sdi-drawer" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div class="sdi-drawer-head">
+        <h2 id="guide-title">How it works</h2>
+        <button type="button" class="sdi-close" id="guide-close" aria-label="Close guide">&times;</button>
       </div>
-      ${TABS.map((t, i) => `<div role="tabpanel" class="sdi-tabpanel" id="guide-panel-${t.id}" aria-labelledby="guide-tab-${t.id}" ${i === 0 ? '' : 'hidden'}>${html[t.id]}</div>`).join('')}
-      <p class="sdi-footnote">Numbers in this panel are read from <span>${footnote.map((p) => `<a href="${blob(links, p)}"><code>${p}</code></a>`).join(', ')}</span>.</p>
-    </div>`;
+      <div class="sdi-drawer-scroll">
+        <div class="sdi-tabs" role="tablist" aria-label="Guide sections">
+          ${TABS.map((t, i) => `<button type="button" role="tab" class="sdi-tab" id="guide-tab-${t.id}" aria-controls="guide-panel-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.label}</button>`).join('')}
+        </div>
+        ${TABS.map((t, i) => `<div role="tabpanel" class="sdi-tabpanel" id="guide-panel-${t.id}" aria-labelledby="guide-tab-${t.id}" ${i === 0 ? '' : 'hidden'}>${html[t.id]}</div>`).join('')}
+        <p class="sdi-footnote">Numbers in this panel are read from <span>${footnote.map((p) => `<a href="${blob(links, p)}"><code>${p}</code></a>`).join(', ')}</span>.</p>
+      </div>
+    </aside>`;
 
-  const toggle = host.querySelector<HTMLButtonElement>('#guide-toggle')!;
-  const body = host.querySelector<HTMLElement>('#guide-body')!;
-  const setOpen = (open: boolean) => {
+  const drawer = host.querySelector<HTMLElement>('.sdi-drawer')!;
+  const closeButton = host.querySelector<HTMLButtonElement>('#guide-close')!;
+  let isOpen = false;
+  let returnTo: HTMLElement | null = null;
+
+  const focusable = () => [...drawer.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => !el.closest('[hidden]') && !(el as HTMLButtonElement).disabled);
+
+  // Esc closes; Tab and Shift+Tab stay inside the drawer.
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') { event.preventDefault(); setOpen(false); return; }
+    if (event.key !== 'Tab') return;
+    const items = focusable();
+    const first = items[0]!;
+    const last = items.at(-1)!;
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || !drawer.contains(active)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && active === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
+  };
+
+  function setOpen(open: boolean, remember = true) {
+    if (open === isOpen) return;
+    isOpen = open;
+    host.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    body.hidden = !open;
-    host.dataset.open = String(open);
-  };
-  setOpen(readOpen());
-  toggle.onclick = () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setOpen(open);
-    writeOpen(open);
-  };
+    shell.inert = open; // nothing behind the drawer can be reached or read while it is open
+    if (open) {
+      returnTo = document.activeElement as HTMLElement | null;
+      document.addEventListener('keydown', onKey);
+      closeButton.focus();
+    } else {
+      document.removeEventListener('keydown', onKey);
+      (returnTo && returnTo !== document.body && document.contains(returnTo) ? returnTo : toggle).focus();
+    }
+    if (remember) writeOpen(open);
+  }
+
+  toggle.onclick = () => setOpen(!isOpen);
+  closeButton.onclick = () => setOpen(false);
+  host.querySelector<HTMLElement>('[data-close]')!.onclick = () => setOpen(false);
+  if (readOpen()) setOpen(true, false); // first visit, or last left open
 
   const tabs = [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const select = (index: number, focus = false) => {
@@ -172,5 +205,9 @@ export function mountGuide(host: HTMLElement, links: GuideLinks = DEFAULT_LINKS)
       select(next, true);
     };
   });
-  return () => { host.replaceChildren(); };
+  return () => {
+    document.removeEventListener('keydown', onKey);
+    shell.inert = false;
+    host.replaceChildren();
+  };
 }

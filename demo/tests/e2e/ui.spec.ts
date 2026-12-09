@@ -54,20 +54,48 @@ test('accepts uploads by file input and drag-and-drop without sending them anywh
   expect(sent).toEqual([]);
 });
 
-test('runs the line and reports rate, latency and counts', async ({ page }) => {
+test('runs one pass over the samples, stops by itself and summarises it', async ({ page }) => {
   await open(page, 'DAGM', 'wasm');
+  const n = await page.locator('.sdi-part').count();
+  expect(n).toBeGreaterThan(1);
   await page.locator('#rate').fill('15');
   await page.getByRole('button', { name: 'Run line' }).click();
-  await expect.poll(async () => Number(await page.locator('#s-inspected').textContent()), { timeout: 60_000 }).toBeGreaterThanOrEqual(17);
-  await page.getByRole('button', { name: 'Stop' }).click();
-  for (const id of ['#s-fps', '#s-p50', '#s-p95']) await expect(page.locator(id)).toHaveText(/^\d+\.\d$/);
+  await expect(page.locator('#summary')).toBeVisible({ timeout: 120_000 });
+  // It ended on its own after exactly one pass: nothing is running and the button offers a new run.
+  await expect(page.getByRole('button', { name: 'Run line' })).toBeVisible();
+  await expect(page.locator('#s-inspected')).toHaveText(String(n));
+  await expect(page.locator('#sum-inspected')).toHaveText(String(n));
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#s-inspected')).toHaveText(String(n)); // no second lap
+  for (const id of ['#s-fps', '#s-p50', '#s-p95', '#sum-fps', '#sum-p50', '#sum-p95']) await expect(page.locator(id)).toHaveText(/^\d+\.\d$/);
   const fps = Number(await page.locator('#s-fps').textContent());
   expect(fps).toBeLessThanOrEqual(16);
   if (fps < 15 * 0.95) await expect(page.locator('#keep-up')).toContainText('does not keep up');
 
+  // Run again resets the counters and the summary, then ends after another N.
+  await page.getByRole('button', { name: 'Run again' }).click();
+  await expect(page.locator('#summary')).toBeHidden();
+  await expect(page.locator('#summary')).toBeVisible({ timeout: 120_000 });
+  await expect(page.locator('#sum-inspected')).toHaveText(String(n));
+
   // Switching dataset resets the line.
   await page.getByRole('button', { name: 'KSDD2', exact: true }).click();
   await expect(page.locator('#s-inspected')).toHaveText('0');
+  await expect(page.locator('#summary')).toBeHidden();
+});
+
+test('Stop ends the run early and keeps the partial counts without a summary', async ({ page }) => {
+  await open(page, 'DAGM', 'wasm');
+  const n = await page.locator('.sdi-part').count();
+  await page.locator('#rate').fill('2');
+  await page.getByRole('button', { name: 'Run line' }).click();
+  await expect.poll(async () => Number(await page.locator('#s-inspected').textContent()), { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  const kept = Number(await page.locator('#s-inspected').textContent());
+  expect(kept).toBeLessThan(n);
+  await page.waitForTimeout(1200);
+  expect(Number(await page.locator('#s-inspected').textContent())).toBe(kept);
+  await expect(page.locator('#summary')).toBeHidden();
 });
 
 test('uses WebAssembly by default, and falls back to it when the WebGPU box is ticked without a hardware GPU', async ({ page }) => {

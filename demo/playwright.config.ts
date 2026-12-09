@@ -7,6 +7,9 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4173',
+    // The guide drawer opens on a first visit and covers the page. These tests start with it closed;
+    // tests/e2e/guide.spec.ts starts from an empty storage to cover the first visit.
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'sdi-demo:guide-open', value: '0' }] }] },
     // PW_GPU=1 asks headless Chromium for the real GPU. Without a hardware adapter the WebGPU tests skip.
     launchOptions: {
       args: process.env.PW_GPU

@@ -57,6 +57,8 @@ export interface DatasetFigures {
   crops: number;
   classes: number;
   evaluationSet: string;
+  /** test_accuracy of MobileNetV3-L in accuracy_classification.csv. */
+  testAccuracy: string;
   classifierAccuracy: string;
   classifierN: number;
   detectorMap50: string;
@@ -83,6 +85,7 @@ export function figures(): Figures {
       crops: Number(c.n_samples),
       classes: Number(c.num_classes),
       evaluationSet: c.evaluation_set!,
+      testAccuracy: c.test_accuracy!,
       classifierAccuracy: k.accuracy!,
       classifierN: Number(k.n_images),
       detectorMap50: d.onnx_fp32_map50!,
