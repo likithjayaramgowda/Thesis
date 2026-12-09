@@ -65,6 +65,15 @@ What the app does about it:
 - when the WebGPU box is ticked, compares WebGPU with WebAssembly on test inputs after loading, and uses WebAssembly if they differ. **An intermittent error can pass this check**;
 - rejects software WebGPU adapters (the page stays on WebAssembly).
 
+## Embedding
+
+`src/embed.ts` exports `mountDemo(el, { modelBaseUrl, basePath, theme, links })`. The whole console mounts into `el`; `main.ts` does the same for the standalone page. One instance per page (element ids are used by the tests). `mountDemo` returns `{ destroy() }`.
+
+- `modelBaseUrl`: where the ONNX files come from (default `MODEL_BASE_URL`). `basePath`: where `samples/` is served (default the Vite base).
+- `theme`: `'dark'`, `'light'`, or an object of custom properties.
+- All CSS is under `.sdi-demo` and uses `--demo-bg`, `--demo-surface`, `--demo-text`, `--demo-accent` (FAIL, reject gate), `--demo-pass`, `--demo-font`, `--demo-font-mono`, `--demo-radius` and a few more, listed at the top of `src/demo.css`. There are no global resets.
+- Every number in the "How it works" drawer is read from CSVs in `results/corrected/` at build time (`src/data.ts`); the drawer lists them in its footnote.
+
 ## Deploy
 
 1. Upload the six ONNX files to Hugging Face, keeping the file names.
@@ -72,7 +81,7 @@ What the app does about it:
    ```sh
    VITE_MODEL_BASE_URL="https://huggingface.co/<user>/<repo>/resolve/main/" npm run build
    ```
-   Add `BASE_PATH=/<folder>/` if the site is not served from the root of its domain.
+   Add `VITE_BASE_PATH=/<folder>/` (older name: `BASE_PATH`) if the site is not served from the root of its domain.
 3. Upload `dist/` to a static host with HTTPS.
 4. Open the site and load each dataset once. Loading from Hugging Face has not been tested.
 

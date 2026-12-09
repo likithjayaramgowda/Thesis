@@ -1,6 +1,6 @@
 import { createReadStream, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { defineConfig, type Connect, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite';
 import { DATASETS, MODELS } from './src/config.ts';
 
 /** Serves /models/<file> from ../models in dev and preview. Only the six demo files; never part of the build. */
@@ -31,11 +31,12 @@ const headers = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 };
 
-export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+export default defineConfig(({ mode }) => ({
+  // VITE_BASE_PATH (also read from .env files); BASE_PATH is the older name.
+  base: loadEnv(mode, import.meta.dirname, 'VITE_').VITE_BASE_PATH || process.env.VITE_BASE_PATH || process.env.BASE_PATH || '/',
   plugins: [localModels()],
   server: { headers },
   preview: { headers },
   worker: { format: 'es' },
   optimizeDeps: { exclude: ['onnxruntime-web'] },
-});
+}));

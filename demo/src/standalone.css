@@ -1,0 +1,3 @@
+/* Host-page styling for the standalone build only. The demo itself is styled under .sdi-demo in demo.css. */
+html { background: #0f1216; }
+body { margin: 0; }

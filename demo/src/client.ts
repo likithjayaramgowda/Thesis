@@ -39,11 +39,11 @@ export class Inference {
   }
 
   /** A new worker per dataset: ONNX Runtime cannot switch builds or providers inside one. */
-  load(dataset: Dataset, progress: (p: Progress) => void, provider: Provider, forced: boolean): Promise<Ready> {
+  load(dataset: Dataset, progress: (p: Progress) => void, provider: Provider, forced: boolean, modelBase: string = MODEL_BASE_URL): Promise<Ready> {
     this.stop('cancelled');
     this.worker.terminate();
     this.start();
-    const baseUrl = new URL(MODEL_BASE_URL, location.href).href.replaceAll('%7B', '{').replaceAll('%7D', '}');
+    const baseUrl = new URL(modelBase, location.href).href.replaceAll('%7B', '{').replaceAll('%7D', '}');
     return this.send<Ready>({ type: 'load', id: this.nextId++, dataset, baseUrl, provider, forced }, progress);
   }
 
