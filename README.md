@@ -1,3 +1,12 @@
+[![Portfolio version](https://img.shields.io/badge/Portfolio_version-blue)](https://github.com/likithjayaramgowda/Thesis/tree/portfolio)
+[![Live demo](https://img.shields.io/badge/Live_demo-brightgreen)](https://defect-inspection-bk0.pages.dev)
+[![Models](https://img.shields.io/badge/Models-yellow)](https://huggingface.co/likithjayaramgowda234/defect-inspection-models)
+[![Submitted version](https://img.shields.io/badge/Submitted_version-lightgrey)](https://github.com/likithjayaramgowda/Thesis/tree/thesis-submitted)
+
+> This branch holds the original thesis code. The exact submitted snapshot is the tag [`thesis-submitted`](https://github.com/likithjayaramgowda/Thesis/tree/thesis-submitted); third-party papers and superseded tables were removed from this branch afterwards.
+> An updated version on the [`portfolio`](https://github.com/likithjayaramgowda/Thesis/tree/portfolio) branch adds a live browser demo, a Docker API,
+> a failure gallery, and [corrections after a self-audit](https://github.com/likithjayaramgowda/Thesis/blob/portfolio/docs/ERRATA.md).
+
 # Computer Vision and Deep Learning for Real-Time Quality Inspection in Manufacturing
 
 Master Thesis Project
