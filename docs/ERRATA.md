@@ -2,7 +2,7 @@
 
 Known errors and overclaims in the thesis, the README and the benchmarking code. The ten numbered findings are in the benchmarking and reporting layer, so they can be addressed without retraining.
 
-**Status:** this page records the problems. Unless an entry says otherwise, the thesis PDF, README, scripts, figures and CSVs have not been changed yet. "Correction" describes how each statement should be read, or what remains to be done.
+**Status:** this page records the problems. `README.md` has since been rewritten with corrected figures, so mentions of "the README" below refer to the earlier version. Unless an entry says otherwise, the thesis PDF, scripts, figures and original CSVs have not been changed. "Correction" describes how each statement should be read, or what remains to be done.
 
 All energy figures are a **CPU-time proxy** (15 W × CPU share × time), not a power measurement.
 
@@ -31,7 +31,8 @@ Paths: `local/` means `results/tables/`, `colab/` means `results/Colab_results/r
 
 - **Done:** the six correct `models/yolo/full/<run>_best_saved_model/<run>_best_float32.tflite` files were validated on the test split at confidence 0.001 and IoU 0.7. mAP@50 and mAP@50-95 match PyTorch and ONNX FP32 to four decimals for all six (`results/corrected/bench_v2_yolo_map.csv`). The TFLite accuracy drop came from the wrong files, not from the conversion. All formats there use a 640x640 input, so the values differ from those validated at 672x672.
 - **Done:** latency of the correct files, next to PyTorch and ONNX FP32 at 1 and 4 threads (`results/corrected/bench_v2.csv`; method in `results/corrected/bench_v2_README.md`). It was measured on a different machine from the withdrawn timings, so do not mix the two in one table.
-- **Not changed:** the files in the table above keep their old values. No new energy figures were produced.
+- **Done:** `README.md` was rewritten without the withdrawn rows and statements.
+- **Not changed:** the other files in the table above keep their old values. No new energy figures were produced.
 
 ### 2. High: local mAP used a 0.25 confidence cut
 
