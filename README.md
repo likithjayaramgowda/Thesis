@@ -18,6 +18,35 @@ By Likith Jayaram Gowda. This is my master thesis, *Computer Vision and Deep Lea
 - **Runs in the browser** on WebAssembly, so images never leave your device. Its outputs are checked against the Python pipeline ([`results/corrected/demo_browser_parity.csv`](results/corrected/demo_browser_parity.csv)).
 - **Runs as a Docker API** (FastAPI and ONNX Runtime, no PyTorch) that returns boxes, classes, a verdict and the latency of each stage.
 
+## How it works
+
+<a href="https://defect-inspection-bk0.pages.dev/how.html"><img src="docs/img/pipeline.svg" alt="Animated pipeline diagram. Offline: three datasets, split and leakage check, training, export to ONNX and TFLite, benchmark and audit. In the browser: image, preprocessing, ONNX Runtime Web, NMS, boxes and class, verdict, with models fetched from Hugging Face."></a>
+
+<details>
+<summary>Text version</summary>
+
+```mermaid
+flowchart TB
+  subgraph offline["Offline (thesis)"]
+    direction TB
+    D["Datasets<br/>NEU-DET, DAGM, KSDD2"] --> S["Split + leakage check<br/>(check added in my audit)"]
+    S --> T["Train<br/>YOLOv8n / s<br/>ResNet-50, EfficientNet-B0, MobileNetV3-L"]
+    T --> E["Export<br/>ONNX, TFLite"]
+    E --> B["Benchmark + audit<br/>results/corrected"]
+  end
+  subgraph live["Live demo (browser)"]
+    direction TB
+    I["Image"] --> P["Preprocess<br/>YOLO: letterbox 640<br/>classifier: antialiased resize 224"]
+    P --> R["ONNX Runtime Web<br/>WebAssembly, in a Web Worker"]
+    H[("Models on<br/>Hugging Face")] -. fetched .-> R
+    R --> N["NMS"]
+    N --> O["Boxes + class"]
+    O --> V["Verdict"]
+  end
+```
+
+</details>
+
 ## Results
 
 These are the corrected figures. Read [docs/ERRATA.md](docs/ERRATA.md) before citing anything from the thesis.

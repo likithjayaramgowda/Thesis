@@ -38,6 +38,6 @@ export default defineConfig(({ mode }) => ({
   server: { headers },
   preview: { headers },
   worker: { format: 'es' },
-  build: { rolldownOptions: { input: ['index.html', 'failures.html'].map((f) => resolve(import.meta.dirname, f)) } },
+  build: { rolldownOptions: { input: ['index.html', 'failures.html', 'how.html'].map((f) => resolve(import.meta.dirname, f)) } },
   optimizeDeps: { exclude: ['onnxruntime-web'] },
 }));

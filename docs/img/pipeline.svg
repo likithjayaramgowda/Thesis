@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 434" width="1000" height="434" role="img" aria-label="Pipeline in two lanes. Offline: datasets, split and leakage check, training, export, benchmark and audit. Live demo in the browser: image, preprocessing, ONNX Runtime Web, NMS, boxes and class, verdict. The models are fetched from Hugging Face.">
+<style>
+  .pl-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #e8edf3; text-anchor: middle; }
+  .pl-title { font-size: 15px; font-weight: 700; }
+  .pl-sub { font-size: 11.5px; fill: #aab5c2; }
+  .pl-lane { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-anchor: start; }
+  .pl-panel { fill: #1a1f26; stroke: #2e3641; }
+  .pl-box { fill: #232a33; stroke: #465262; stroke-width: 1.5; }
+  .pl-arrow { fill: none; stroke: #7d8a9a; stroke-width: 2; }
+  .pl-head { fill: #7d8a9a; }
+  .pl-offline { --pl-tint: #6aa7e0; }
+  .pl-live { --pl-tint: #ffb020; }
+  .pl-hl { fill: var(--pl-tint); fill-opacity: .16; stroke: var(--pl-tint); stroke-width: 3; opacity: 0; }
+  .pl-packet { fill: var(--pl-tint); stroke: #fff; stroke-width: 1.5; }
+
+  /* One loop is 7 s. A stage lights up while the packet is behind it, then the packet crosses the arrow. */
+  .pl-offline .pl-hl { animation: pl-light5 7s linear infinite; }
+  .pl-live .pl-hl { animation: pl-light6 7s linear infinite; }
+  .pl-offline .pl-s1 .pl-hl { animation-delay: -5.6s; }
+  .pl-offline .pl-s2 .pl-hl { animation-delay: -4.2s; }
+  .pl-offline .pl-s3 .pl-hl { animation-delay: -2.8s; }
+  .pl-offline .pl-s4 .pl-hl { animation-delay: -1.4s; }
+  .pl-live .pl-s1 .pl-hl { animation-delay: -5.8333s; }
+  .pl-live .pl-s2 .pl-hl { animation-delay: -4.6667s; }
+  .pl-live .pl-s3 .pl-hl { animation-delay: -3.5s; }
+  .pl-live .pl-s4 .pl-hl { animation-delay: -2.3333s; }
+  .pl-live .pl-s5 .pl-hl { animation-delay: -1.1667s; }
+  .pl-offline .pl-packet { animation: pl-move5 7s linear infinite; }
+  .pl-live .pl-packet { animation: pl-move6 7s linear infinite; }
+
+  @keyframes pl-light5 { 0%, 11% { opacity: 1; } 17%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes pl-light6 { 0%, 9% { opacity: 1; } 14%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes pl-move5 {
+    0%, 10% { transform: translateX(192px); opacity: 1; }
+    20% { transform: translateX(223px); } 30% { transform: translateX(387px); }
+    40% { transform: translateX(418px); } 50% { transform: translateX(582px); }
+    60% { transform: translateX(613px); } 70% { transform: translateX(777px); }
+    80% { transform: translateX(808px); opacity: 1; }
+    81%, 100% { transform: translateX(808px); opacity: 0; }
+  }
+  @keyframes pl-move6 {
+    0%, 8% { transform: translateX(162px); opacity: 1; }
+    16.667% { transform: translateX(190px); } 24.667% { transform: translateX(324px); }
+    33.333% { transform: translateX(352px); } 41.333% { transform: translateX(486px); }
+    50% { transform: translateX(514px); } 58% { transform: translateX(648px); }
+    66.667% { transform: translateX(676px); } 74.667% { transform: translateX(810px); }
+    83.333% { transform: translateX(838px); opacity: 1; }
+    84%, 100% { transform: translateX(838px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pl-hl, .pl-packet { animation: none !important; }
+    .pl-packet { display: none; }
+  }
+</style>
+
+<rect width="1000" height="434" rx="16" fill="#12151a"/>
+
+<g class="pl-offline">
+  <rect class="pl-panel" x="12" y="12" width="976" height="172" rx="12"/>
+  <text class="pl-text pl-lane" x="28" y="41" style="fill:#6aa7e0">OFFLINE (THESIS)</text>
+  <path class="pl-arrow" d="M192 114H216M387 114H411M582 114H606M777 114H801"/>
+  <path class="pl-head" d="M223 114l-9-5v10zM418 114l-9-5v10zM613 114l-9-5v10zM808 114l-9-5v10z"/>
+  <circle class="pl-packet" cx="0" cy="114" r="6"/>
+
+  <g class="pl-stage pl-s0" data-stage="datasets">
+    <rect class="pl-box" x="28" y="56" width="164" height="116" rx="10"/>
+    <rect class="pl-hl" x="28" y="56" width="164" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="110" y="86">Datasets</text>
+    <text class="pl-text pl-sub" x="110" y="114">NEU-DET</text>
+    <text class="pl-text pl-sub" x="110" y="131">DAGM</text>
+    <text class="pl-text pl-sub" x="110" y="148">KSDD2</text>
+  </g>
+  <g class="pl-stage pl-s1" data-stage="split">
+    <rect class="pl-box" x="223" y="56" width="164" height="116" rx="10"/>
+    <rect class="pl-hl" x="223" y="56" width="164" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="305" y="86">Split +</text>
+    <text class="pl-text pl-title" x="305" y="105">leakage check</text>
+    <text class="pl-text pl-sub" x="305" y="136">train / val / test;</text>
+    <text class="pl-text pl-sub" x="305" y="153">check added in my audit</text>
+  </g>
+  <g class="pl-stage pl-s2" data-stage="train">
+    <rect class="pl-box" x="418" y="56" width="164" height="116" rx="10"/>
+    <rect class="pl-hl" x="418" y="56" width="164" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="500" y="82">Train</text>
+    <text class="pl-text pl-sub" x="500" y="106">YOLOv8n / s</text>
+    <text class="pl-text pl-sub" x="500" y="127">ResNet-50</text>
+    <text class="pl-text pl-sub" x="500" y="144">EfficientNet-B0</text>
+    <text class="pl-text pl-sub" x="500" y="161">MobileNetV3-L</text>
+  </g>
+  <g class="pl-stage pl-s3" data-stage="export">
+    <rect class="pl-box" x="613" y="56" width="164" height="116" rx="10"/>
+    <rect class="pl-hl" x="613" y="56" width="164" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="695" y="86">Export</text>
+    <text class="pl-text pl-sub" x="695" y="122">ONNX</text>
+    <text class="pl-text pl-sub" x="695" y="139">TFLite</text>
+  </g>
+  <g class="pl-stage pl-s4" data-stage="audit">
+    <rect class="pl-box" x="808" y="56" width="164" height="116" rx="10"/>
+    <rect class="pl-hl" x="808" y="56" width="164" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="890" y="86">Benchmark</text>
+    <text class="pl-text pl-title" x="890" y="105">+ audit</text>
+    <text class="pl-text pl-sub" x="890" y="140">results/corrected</text>
+  </g>
+</g>
+
+<g class="pl-live">
+  <rect class="pl-panel" x="12" y="196" width="976" height="226" rx="12"/>
+  <text class="pl-text pl-lane" x="28" y="225" style="fill:#ffb020">LIVE DEMO (BROWSER)</text>
+  <path class="pl-arrow" d="M162 298H183M324 298H345M486 298H507M648 298H669M810 298H831"/>
+  <path class="pl-head" d="M190 298l-9-5v10zM352 298l-9-5v10zM514 298l-9-5v10zM676 298l-9-5v10zM838 298l-9-5v10z"/>
+  <circle class="pl-packet" cx="0" cy="298" r="6"/>
+  <path class="pl-arrow" d="M419 376V363" stroke-dasharray="4 3"/>
+  <path class="pl-head" d="M419 356l-5 9h10z"/>
+
+  <g class="pl-stage pl-s0" data-stage="image">
+    <rect class="pl-box" x="28" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="28" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="95" y="270">Image</text>
+    <text class="pl-text pl-sub" x="95" y="306">a sample or</text>
+    <text class="pl-text pl-sub" x="95" y="323">your own file</text>
+  </g>
+  <g class="pl-stage pl-s1" data-stage="preprocess">
+    <rect class="pl-box" x="190" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="190" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="257" y="266">Preprocess</text>
+    <text class="pl-text pl-sub" x="257" y="290">YOLO: letterbox 640</text>
+    <text class="pl-text pl-sub" x="257" y="312">classifier:</text>
+    <text class="pl-text pl-sub" x="257" y="328">antialiased</text>
+    <text class="pl-text pl-sub" x="257" y="344">resize 224</text>
+  </g>
+  <g class="pl-stage pl-s2" data-stage="runtime">
+    <rect class="pl-box" x="352" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="352" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="419" y="270">ONNX Runtime</text>
+    <text class="pl-text pl-title" x="419" y="289">Web</text>
+    <text class="pl-text pl-sub" x="419" y="320">WebAssembly,</text>
+    <text class="pl-text pl-sub" x="419" y="337">in a Web Worker</text>
+  </g>
+  <g class="pl-stage pl-s3" data-stage="nms">
+    <rect class="pl-box" x="514" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="514" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="581" y="270">NMS</text>
+    <text class="pl-text pl-sub" x="581" y="306">drop overlapping</text>
+    <text class="pl-text pl-sub" x="581" y="323">boxes</text>
+  </g>
+  <g class="pl-stage pl-s4" data-stage="outputs">
+    <rect class="pl-box" x="676" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="676" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="743" y="270">Boxes + class</text>
+    <text class="pl-text pl-sub" x="743" y="306">YOLOv8n boxes,</text>
+    <text class="pl-text pl-sub" x="743" y="323">MobileNetV3-L class</text>
+  </g>
+  <g class="pl-stage pl-s5" data-stage="verdict">
+    <rect class="pl-box" x="838" y="240" width="134" height="116" rx="10"/>
+    <rect class="pl-hl" x="838" y="240" width="134" height="116" rx="10"/>
+    <text class="pl-text pl-title" x="905" y="270">Verdict</text>
+    <text class="pl-text pl-sub" x="905" y="306">PASS / FAIL, or</text>
+    <text class="pl-text pl-sub" x="905" y="323">the defect type</text>
+  </g>
+  <g class="pl-stage pl-source" data-stage="models">
+    <rect class="pl-box" x="300" y="376" width="238" height="36" rx="18"/>
+    <text class="pl-text pl-sub" x="419" y="398" style="fill:#e8edf3">Models fetched from Hugging Face</text>
+  </g>
+</g>
+</svg>

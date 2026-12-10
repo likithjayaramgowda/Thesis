@@ -1,0 +1,45 @@
+/* Pipeline page. Colours and type come from demo.css; the diagram carries its own styles. */
+.sdi-demo.sdi-how {
+  min-height: 100vh;
+  border-radius: 0;
+
+  .sdi-shell { max-width: 1150px; margin: 0 auto; }
+  .sdi-bg-glow { left: 50%; top: 30%; }
+
+  .sdi-how-diagram svg { display: block; width: 100%; height: auto; }
+  .sdi-how-diagram [data-stage] { cursor: pointer; outline: none; }
+  .sdi-how-diagram [data-stage]:hover .pl-box { stroke: var(--demo-muted); }
+  .sdi-how-diagram [data-stage][aria-pressed='true'] .pl-box { stroke: var(--demo-text); stroke-width: 3; }
+  .sdi-how-diagram [data-stage]:focus-visible .pl-box { stroke: var(--demo-text); stroke-width: 4; stroke-dasharray: 7 4; }
+
+  .sdi-how-list { display: none; }
+  .sdi-how-list h2 { margin: 18px 0 10px; }
+  .sdi-how-list ol { list-style: none; display: grid; gap: 22px; }
+  .sdi-how-list li { position: relative; display: grid; gap: 8px; }
+  .sdi-how-list li + li::before {
+    content: '↓'; position: absolute; top: -22px; left: 0; right: 0; text-align: center; line-height: 22px; color: var(--demo-muted);
+  }
+  /* The model download feeds ONNX Runtime Web; it is not a step after the verdict. */
+  .sdi-how-list li:has(> [data-stage='models'])::before { content: 'used by ONNX Runtime Web'; font-size: .78rem; }
+  .sdi-how-list [data-stage='models'] { border-style: dashed; }
+  .sdi-how-list button {
+    width: 100%; padding: 12px 14px; text-align: left; font-weight: 600;
+    background: var(--demo-surface-2); border: 1px solid var(--demo-border); border-radius: var(--demo-radius);
+    &[aria-pressed='true'] { border-color: var(--demo-text); box-shadow: inset 4px 0 0 var(--demo-accent); }
+  }
+
+  .sdi-how-panel {
+    margin-top: 14px; padding: 16px 18px; border: 1px solid var(--demo-border); border-radius: var(--demo-radius);
+    h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin-top: 12px; }
+    dt { color: var(--demo-muted); }
+    dd { margin: 0; font-family: var(--demo-font); overflow-wrap: anywhere; }
+  }
+  .sdi-how-list .sdi-how-panel { margin-top: 0; }
+
+  @media (max-width: 760px) {
+    .sdi-how-diagram { display: none; }
+    .sdi-how-list { display: block; }
+    .sdi-how-panel dl { grid-template-columns: minmax(0, 1fr); gap: 2px; dd { margin-bottom: 8px; } }
+  }
+}
