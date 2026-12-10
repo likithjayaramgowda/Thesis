@@ -15,7 +15,23 @@ Paths: `local/` means `results/tables/`, `colab/` means `results/Colab_results/r
 - **Problem:** notebook 04, cell 2 takes the first match of a recursive `*.tflite` search under `models/yolo/full/`, so the same file is copied for every run.
 - **Evidence:** every `yolo/tflite/` file is 12.28 MB, while the YOLOv8s float32 exports are about 44.8 MB (`colab/optimization_summary.csv`). NEU-DET YOLOv8n and YOLOv8s score identically, and DAGM and KSDD2 score 0.000 (`local/yolo_cpu_inference.csv`).
 - **Affects:** the "TFLite drops mean mAP@50 from 0.668 to 0.227" finding (`local/format_comparison.csv`), every YOLO TFLite latency and energy-proxy row, and the TFLite Pareto points.
-- **Correction:** disregard all YOLO TFLite results. To replace them, benchmark the correct `*_saved_model/*_float32.tflite` files.
+- **Correction:** all earlier YOLO TFLite results are **withdrawn**. Use the replacements below.
+- **Withdrawn:**
+
+| Where | What is withdrawn |
+|---|---|
+| `local/yolo_cpu_inference.csv` | 6 YOLO TFLite rows (accuracy) |
+| `local/performance_all_models.csv` | 6 YOLO TFLite rows (latency) |
+| `local/energy_estimation.csv` | 6 YOLO TFLite rows (CPU-time proxy) |
+| `local/master_results_yolo.csv`, `local/master_results_all.csv` | 6 YOLO TFLite rows each |
+| `local/yolo_pareto_acc_vs_energy.csv` | 2 YOLO TFLite rows |
+| `local/format_comparison.csv` | The `yolo,tflite` row (mean mAP@50 0.2271, mean latency 84.2017 ms) |
+| `README.md` | YOLO TFLite rows in the local CPU and format comparison tables, and the statements that YOLO TFLite export loses accuracy |
+| Figures and thesis | Every YOLO TFLite value, point or bar, and conclusions drawn from them |
+
+- **Done:** the six correct `models/yolo/full/<run>_best_saved_model/<run>_best_float32.tflite` files were validated on the test split at confidence 0.001 and IoU 0.7. mAP@50 and mAP@50-95 match PyTorch and ONNX FP32 to four decimals for all six (`results/corrected/bench_v2_yolo_map.csv`). The TFLite accuracy drop came from the wrong files, not from the conversion. All formats there use a 640x640 input, so the values differ from those validated at 672x672.
+- **Done:** latency of the correct files, next to PyTorch and ONNX FP32 at 1 and 4 threads (`results/corrected/bench_v2.csv`; method in `results/corrected/bench_v2_README.md`). It was measured on a different machine from the withdrawn timings, so do not mix the two in one table.
+- **Not changed:** the files in the table above keep their old values. No new energy figures were produced.
 
 ### 2. High: local mAP used a 0.25 confidence cut
 
@@ -51,12 +67,14 @@ Paths: `local/` means `results/tables/`, `colab/` means `results/Colab_results/r
 - **Problem:** TFLite ran on one thread (average CPU about 8 to 16% of a 12-thread CPU), while ONNX Runtime used most cores (about 62 to 89%) (`local/energy_estimation.csv`).
 - **Affects:** "TFLite uses 2 to 6 times less energy" is an artifact, and ONNX and TFLite latencies are not like for like.
 - **Correction:** read energy values only as a CPU-time proxy. A fair comparison needs fixed thread counts.
+- **Done:** latency was re-measured with every format fixed at 1 and at 4 threads (`results/corrected/bench_v2.csv`). The energy proxy was not recomputed.
 
 ### 7. Medium: PyTorch and ONNX YOLO timings cover different work
 
 - **Problem:** PyTorch timing is Ultralytics end to end (letterbox, model, NMS). ONNX and TFLite timing is a bare model call on a random tensor.
 - **Affects:** the ONNX speed advantage (mean 89.93 ms against 124.86 ms, `local/format_comparison.csv`) is inflated by the pre- and post-processing time.
 - **Correction:** do not compare these numbers. Both need to be timed end to end, or both model only.
+- **Done:** PyTorch, ONNX FP32 and TFLite FP32 were timed both model only and end to end, with shared pre- and post-processing (`results/corrected/bench_v2.csv`).
 
 ### 8. Medium: the best-model ranking cannot pick YOLO ONNX
 
