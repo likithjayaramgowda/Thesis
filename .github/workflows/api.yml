@@ -1,0 +1,55 @@
+name: api
+
+on:
+  push:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Same repository variable as the demo workflow.
+      MODEL_BASE_URL: ${{ vars.VITE_MODEL_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build the image
+        run: docker build -f api/Dockerfile -t defect-api .
+
+      - name: Check size, user and that torch is absent
+        run: |
+          # Size of the unpacked filesystem; `docker save` is compressed on some Docker setups.
+          container=$(docker create defect-api)
+          bytes=$(docker export "$container" | wc -c)
+          docker rm "$container"
+          echo "unpacked image: $bytes bytes"
+          test "$bytes" -lt 500000000
+          test "$(docker run --rm defect-api id -u)" != "0"
+          docker run --rm defect-api python -c "import importlib.util as u; assert u.find_spec('torch') is None"
+
+      - name: Download the models
+        if: env.MODEL_BASE_URL != ''
+        run: python -m api.fetch_models "$MODEL_BASE_URL" "$RUNNER_TEMP/models"
+
+      - name: Start the service
+        if: env.MODEL_BASE_URL != ''
+        run: |
+          docker run -d --name api -p 8000:8000 -v "$RUNNER_TEMP/models:/models:ro" defect-api
+          curl --fail --silent --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health
+
+      - name: Test
+        if: env.MODEL_BASE_URL != ''
+        run: |
+          pip install -r api/requirements-test.txt
+          pytest api/tests
+
+      - name: Service log
+        if: failure()
+        run: docker logs api || true
+
+      - name: Tests skipped
+        if: env.MODEL_BASE_URL == ''
+        run: echo "::warning::API tests skipped. The models are not in the repository, so set the repository variable VITE_MODEL_BASE_URL."
