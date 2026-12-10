@@ -469,8 +469,12 @@ Keep: scripts, notebooks, docs, requirements, result CSVs/figures, README.
 
 ## Citation / Acknowledgements
 
-- NEU Surface Defect Database: Song and Yan (2013)
-- DAGM 2007: German Working Group on Pattern Recognition
-- Kolektor KSDD2: Bozic et al. (2021)
+- NEU Surface Defect Database (NEU-DET): Song and Yan (2013); He et al. (2020). The database page states no licence.
+- DAGM 2007, Wieler, Hahn and Hamprecht: CC BY 4.0
+- Kolektor KSDD2, Bozic, Tabernik and Skocaj (2021): CC BY-NC-SA 4.0 (non-commercial use)
 - YOLOv8: Ultralytics (2023)
 - Transfer learning backbones: torchvision / PyTorch Hub (ImageNet pretrained)
+
+## Licence
+
+Copyright (C) 2026 Likith Jayaram Gowda. The code, the demo and the YOLOv8 weights are licensed under the GNU Affero General Public License v3.0 ([LICENSE](LICENSE)). The datasets keep their own licences, listed above; weights trained on KSDD2 should be used for non-commercial purposes only.

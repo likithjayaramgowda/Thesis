@@ -145,3 +145,12 @@ Three files added for the browser demo in `demo/`. They compare the browser code
 - `demo_preprocessing_parity.csv` (written by `demo/tests/unit/letterbox.test.ts`): largest absolute difference between the TypeScript and Python input tensors, starting from the same decoded pixels, for the 48 demo samples and 8 random images of other shapes.
 - `demo_browser_parity.csv` (written by `demo/tests/e2e/parity.spec.ts`): every fixture image run in headless Chromium and compared with the fixtures. These rows ran on WebAssembly.
 - `demo_browser_parity_webgpu.csv` (same test with `PW_GPU=1`): WebGPU on one machine (Intel Iris Xe, Linux, GPU force-enabled). It records one run, in which DAGM failed. The failure is intermittent, so other runs give other rows.
+
+## Split sizes the published models saw
+
+`results/corrected/model_split_sizes.csv` is new. It collects, per dataset and model kind (detector or classifier), the train, validation and test counts that the training and evaluation notebooks printed, so the Hugging Face model cards can cite them. It changes no existing file.
+
+- **Sources:** each row names its source in the `source` column: the notebook 01 statistics cell, the notebook 02 test evaluation, the notebook 03 dataset cell, or `results/corrected/ksdd2_leakage_counts.csv`. The values were typed in from those notebook outputs; the notebook outputs are in `colab_notebooks/`.
+- **DAGM detector:** train and validation counts are empty. Notebook 01 reported 4830 and 1035, but `docs/ERRATA.md` finding 4 shows that fewer files were present when the models ran, and no notebook printed the detector's own counts.
+- **KSDD2 detector test:** 503 is the notebook 01 figure; it is not the number of images the published scores were computed on (see the reproduction check above).
+- **NEU-DET classifier:** counts are samples (full images plus crops), not images.

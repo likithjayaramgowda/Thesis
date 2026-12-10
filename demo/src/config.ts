@@ -3,8 +3,7 @@ export type Task = 'detector' | 'classifier';
 export const DATASETS: Dataset[] = ['NEU-DET', 'DAGM', 'KSDD2'];
 
 /**
- * Where the ONNX files are fetched from. The file name is appended to it.
- * `{dataset}` and `{task}` (detector | classifier) are replaced, for one repository per model or dataset.
+ * Where the ONNX files are fetched from: `<base>/<dataset>/<file>`.
  * Default: the local models/ folder, served by the Vite plugin in vite.config.ts.
  */
 export const MODEL_BASE_URL: string = import.meta.env?.VITE_MODEL_BASE_URL || '/models/';
@@ -37,6 +36,5 @@ export const MODELS: Record<Dataset, DatasetModels> = {
 };
 
 export function modelUrl(dataset: Dataset, task: Task, base = MODEL_BASE_URL): string {
-  const folder = base.replaceAll('{dataset}', dataset).replaceAll('{task}', task);
-  return `${folder.replace(/\/?$/, '/')}${MODELS[dataset][task].file}`;
+  return `${base.replace(/\/?$/, '/')}${dataset}/${MODELS[dataset][task].file}`;
 }

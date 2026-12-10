@@ -97,7 +97,7 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
           </li>
           ${stage('Verdict', 'PASS / FAIL · gate', 'sdi-flow-end')}
         </ol>
-        <figcaption>The main thread only draws. The models run in a worker, on WebAssembly by default.</figcaption>
+        <figcaption>The main thread only draws. The models run in a worker, on WebAssembly.</figcaption>
       </figure>
       <div class="sdi-cols">
         <div>
@@ -109,7 +109,7 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
           <ul class="sdi-limits">
             <li><b>KSDD2 was re-scored.</b> ${f.ksdd2.leakedTestImages} of ${f.ksdd2.testImages} of its test images had leaked into YOLO training, so only the ${f.ksdd2.cleanImages} clean images are used for scores and for the demo samples.</li>
             <li><b>Not tested on a real line.</b> Run line replays ${f.parity.images} still images per dataset in a loop.</li>
-            <li><b>Browser matches Python</b> on those ${f.parity.images} images per dataset on WebAssembly (${f.parity.failures} failures in Chromium). WebGPU is optional and experimental: it had ${f.parity.webgpuFailures} failures on ${f.parity.webgpuFailedOn.join(', ') || 'no dataset'} on the one GPU tried.</li>
+            <li><b>Browser matches Python</b> on those ${f.parity.images} images per dataset on WebAssembly (${f.parity.failures} failures in Chromium).</li>
             <li><b>NEU-DET has ${neu.classes} classes.</b> The scratches class was lost; see the ERRATA.</li>
           </ul>
         </div>
@@ -124,7 +124,7 @@ function panels(links: GuideLinks): Record<(typeof TABS)[number]['id'], string> 
 
 export function mountGuide(host: HTMLElement, toggle: HTMLButtonElement, shell: HTMLElement, links: GuideLinks = DEFAULT_LINKS): () => void {
   const html = panels(links);
-  const footnote = [SOURCES.counts, SOURCES.classifier, SOURCES.detector, SOURCES.leakage, SOURCES.parity, SOURCES.parityWebgpu];
+  const footnote = [SOURCES.counts, SOURCES.classifier, SOURCES.detector, SOURCES.leakage, SOURCES.parity];
   host.innerHTML = `
     <div class="sdi-scrim" data-close></div>
     <aside class="sdi-drawer" role="dialog" aria-modal="true" aria-labelledby="guide-title">

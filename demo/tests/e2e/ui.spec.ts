@@ -8,7 +8,7 @@ const sample = (path: string) => resolve(import.meta.dirname, '../../public/samp
 test('shows a result, re-filters without running the model, and caches the models', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await open(page, 'NEU-DET', 'wasm');
+  await open(page, 'NEU-DET');
   await expect(page.locator('#status')).toContainText('WebAssembly');
   await page.getByTitle('patches_128.jpg').click();
   await expect(page.locator('#latency tr')).toHaveCount(5);
@@ -26,7 +26,7 @@ test('shows a result, re-filters without running the model, and caches the model
   await expect(page.locator('#latency')).toContainText('Classifier (image + crops)');
 
   // Second visit: both models come from the Cache API.
-  await open(page, 'NEU-DET', 'wasm');
+  await open(page, 'NEU-DET');
   await expect(page.locator('#progress')).toContainText(/from cache[\s\S]*from cache/);
   expect(errors).toEqual([]);
 });
@@ -34,14 +34,14 @@ test('shows a result, re-filters without running the model, and caches the model
 test('accepts uploads by file input and drag-and-drop without sending them anywhere', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (r) => { if (r.method() !== 'GET') sent.push(`${r.method()} ${r.url()}`); });
-  await open(page, 'KSDD2', 'wasm');
+  await open(page, 'KSDD2');
   await expect(page.locator('#crops-field')).toBeHidden();
   await page.locator('#file').setInputFiles(sample('KSDD2/ksdd2_Test_20080.jpg'));
   await expect(page.locator('#verdict')).toHaveText(/PASS|FAIL/);
   await page.locator('#truth').check();
   await expect(page.locator('#reason')).toContainText('No ground truth for uploads');
 
-  await open(page, 'KSDD2', 'wasm');
+  await open(page, 'KSDD2');
   const base64 = readFileSync(sample('KSDD2/ksdd2_Test_20969.jpg')).toString('base64');
   const data = await page.evaluateHandle((b64) => {
     const transfer = new DataTransfer();
@@ -55,7 +55,7 @@ test('accepts uploads by file input and drag-and-drop without sending them anywh
 });
 
 test('runs one pass over the samples, stops by itself and summarises it', async ({ page }) => {
-  await open(page, 'DAGM', 'wasm');
+  await open(page, 'DAGM');
   const n = await page.locator('.sdi-part').count();
   expect(n).toBeGreaterThan(1);
   await page.locator('#rate').fill('15');
@@ -85,7 +85,7 @@ test('runs one pass over the samples, stops by itself and summarises it', async 
 });
 
 test('Stop ends the run early and keeps the partial counts without a summary', async ({ page }) => {
-  await open(page, 'DAGM', 'wasm');
+  await open(page, 'DAGM');
   const n = await page.locator('.sdi-part').count();
   await page.locator('#rate').fill('2');
   await page.getByRole('button', { name: 'Run line' }).click();
@@ -96,19 +96,4 @@ test('Stop ends the run early and keeps the partial counts without a summary', a
   await page.waitForTimeout(1200);
   expect(Number(await page.locator('#s-inspected').textContent())).toBe(kept);
   await expect(page.locator('#summary')).toBeHidden();
-});
-
-test('uses WebAssembly by default, and falls back to it when the WebGPU box is ticked without a hardware GPU', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'DAGM', exact: true }).click();
-  await expect(page.locator('#status')).toHaveText(/^Ready. Running on WebAssembly/, { timeout: 120_000 });
-  await expect(page.locator('#gpu')).not.toBeChecked();
-  const hardware = await page.evaluate(async () => {
-    const adapter = await navigator.gpu?.requestAdapter();
-    return Boolean(adapter && !adapter.info.isFallbackAdapter);
-  });
-  test.skip(hardware, 'this browser has a hardware GPU; the fallback is not reached');
-  await page.locator('#gpu').check();
-  await expect(page.locator('#status')).toHaveText(/WebAssembly.*WebGPU not used/, { timeout: 120_000 });
-  await expect(page.locator('#gpu-note')).toBeHidden();
 });

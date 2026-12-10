@@ -1,8 +1,6 @@
 import type { Dataset, Task } from './config';
 import type { Detection } from './lib/detect';
 
-export type Provider = 'webgpu' | 'wasm';
-
 export interface Crop { label: string; probability: number }
 
 export interface Result {
@@ -17,11 +15,11 @@ export interface Result {
 export interface Source { blob?: Blob; url?: string }
 
 export type ToWorker =
-  | { type: 'load'; id: number; dataset: Dataset; baseUrl: string; provider: Provider; forced: boolean }
+  | { type: 'load'; id: number; dataset: Dataset; baseUrl: string }
   | { type: 'run'; id: number; source: Source; cropThreshold: number | null };
 
 export type FromWorker =
   | { type: 'progress'; id: number; task: Task; loaded: number; total: number; cached: boolean }
-  | { type: 'ready'; id: number; provider: Provider; threads: number; note: string }
+  | { type: 'ready'; id: number; threads: number }
   | { type: 'result'; id: number; result: Result }
   | { type: 'error'; id: number; message: string };

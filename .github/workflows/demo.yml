@@ -1,0 +1,56 @@
+name: demo
+
+on:
+  push:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: demo
+    env:
+      # Where the browser downloads the ONNX files from, for example
+      # https://huggingface.co/likithjayaramgowda234/defect-inspection-models/resolve/main
+      # Set it as a repository variable (Settings > Secrets and variables > Actions > Variables).
+      VITE_MODEL_BASE_URL: ${{ vars.VITE_MODEL_BASE_URL }}
+      VITE_BASE_PATH: /
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the isolation headers are in the build
+        run: |
+          grep -q "Cross-Origin-Opener-Policy: same-origin" dist/_headers
+          grep -q "Cross-Origin-Embedder-Policy: credentialless" dist/_headers
+
+      - name: Check no file is over the size limit
+        run: npm run check:size
+
+      - name: Install Chromium
+        if: vars.VITE_MODEL_BASE_URL != ''
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright
+        if: vars.VITE_MODEL_BASE_URL != ''
+        run: npx playwright test
+
+      - name: Playwright skipped
+        if: vars.VITE_MODEL_BASE_URL == ''
+        run: echo "::warning::Playwright skipped. The models are not in the repository, so set the repository variable VITE_MODEL_BASE_URL to the Hugging Face resolve URL."
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: demo/test-results
+          if-no-files-found: ignore

@@ -14,18 +14,14 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-| URL parameter | Effect |
-|---|---|
-| none | WebAssembly. The tick box "WebGPU: experimental (may be wrong on some GPUs)" switches to WebGPU if a hardware adapter passes a self-check against WebAssembly; otherwise the page stays on WebAssembly and says why. |
-| `?ep=wasm` | WebAssembly, box disabled |
-| `?ep=webgpu` | WebGPU without the self-check, for testing only |
+The models run on WebAssembly. WebGPU was removed because it gave wrong outputs on an Intel Iris Xe GPU and its runtime file exceeded the host's per-file size limit.
 
 ## Models
 
 `MODEL_BASE_URL` in `src/config.ts` says where the models come from. It is set at build time with `VITE_MODEL_BASE_URL`.
 
 - **Development:** the default `/models/`. A plugin in `vite.config.ts` serves these files from `models/`; they are never copied into the build.
-- **Production:** the URL of the Hugging Face repository. `{dataset}` and `{task}` (`detector` or `classifier`) are replaced if there are several repositories. The file name is appended.
+- **Production:** `https://huggingface.co/likithjayaramgowda234/defect-inspection-models/resolve/main`. The app appends `/<dataset>/<file>`.
 
 | Dataset | Detector (`models/yolo/onnx/`) | Classifier (`models/cnn/onnx/`) |
 |---|---|---|
@@ -40,30 +36,22 @@ The app accepts a download only if its size and SHA-256 match `src/config.ts`, t
 ```sh
 python tools/dump_demo_tensors.py   # from the repository root; writes demo/.tensors/ (git-ignored)
 cd demo
-npm test                            # Vitest: letterbox, classifier resize, NMS, verdict, self-check
+npm test                            # Vitest: letterbox, classifier resize, NMS, verdict
 npx playwright install chromium     # once
 npm run test:e2e                    # builds, then parity and UI tests in headless Chromium
-PW_GPU=1 npm run test:e2e           # also tries the machine's GPU for the WebGPU tests (expected to fail on the Iris Xe)
+npm run check:size                  # after a build: fails if a file in dist/ is over 24 MiB
 ```
 
 The Python script needs the packages of `tools/make_demo_fixtures.py`, in the versions recorded in the fixtures. The Playwright tests need the ONNX files in `models/`.
 
-The parity test runs all fixture images of each dataset and fails if a top-1 class differs, a class probability or box confidence differs by more than 0.02, a box matches with IoU below 0.95, or a box is missing or extra. Without a hardware GPU the three WebGPU tests are reported as skipped.
+The parity test runs all fixture images of each dataset and fails if a top-1 class differs, a class probability or box confidence differs by more than 0.02, a box matches with IoU below 0.95, or a box is missing or extra.
 
-To regenerate the CSVs in `results/corrected/`, delete `demo_browser_parity*.csv` and set `WRITE_PARITY_CSV=1` for the commands above.
+To regenerate the CSVs in `results/corrected/`, delete `demo_browser_parity.csv` and set `WRITE_PARITY_CSV=1` for the commands above.
 
 ### Results
 
 - Preprocessing: `results/corrected/demo_preprocessing_parity.csv` records no difference from the Python tensors.
 - WebAssembly: `results/corrected/demo_browser_parity.csv` records no failures.
-- **WebGPU is off by default because of this.** On an Intel Iris Xe (Linux, force-enabled in headless Chrome) it intermittently returned wrong outputs; the run in [`results/corrected/demo_browser_parity_webgpu.csv`](../results/corrected/demo_browser_parity_webgpu.csv) failed on DAGM.
-- **WebGPU is not reliable on the one hardware GPU tried** (Intel Iris Xe, Linux, force-enabled in headless Chrome). It intermittently returned wrong outputs without an error; see `results/corrected/demo_browser_parity_webgpu.csv`. The same inputs were correct on WebAssembly. The cause (driver, Chrome or ONNX Runtime) has not been identified. No other GPU or operating system was tested.
-
-What the app does about it:
-
-- creates WebGPU sessions with `preferredLayout: 'NCHW'` and `validationMode: 'full'`, which reduced the errors but did not remove them;
-- when the WebGPU box is ticked, compares WebGPU with WebAssembly on test inputs after loading, and uses WebAssembly if they differ. **An intermittent error can pass this check**;
-- rejects software WebGPU adapters (the page stays on WebAssembly).
 
 ## Embedding
 
@@ -76,20 +64,26 @@ What the app does about it:
 
 ## Deploy
 
-1. Upload the six ONNX files to Hugging Face, keeping the file names.
-2. Build:
+1. Build the model folder and upload it to one Hugging Face repository, `<user>/defect-inspection-models`, with one folder per dataset (from the repository root; needs `huggingface_hub`):
    ```sh
-   VITE_MODEL_BASE_URL="https://huggingface.co/<user>/<repo>/resolve/main/" npm run build
+   python scripts/build_hf_cards.py          # writes hf/: the model card and the six ONNX files
+   hf auth login
+   python scripts/publish_hf.py --dry-run && python scripts/publish_hf.py
    ```
-   Add `VITE_BASE_PATH=/<folder>/` (older name: `BASE_PATH`) if the site is not served from the root of its domain.
-3. Upload `dist/` to a static host with HTTPS.
-4. Open the site and load each dataset once. Loading from Hugging Face has not been tested.
+2. Build with the Hugging Face URL, then test that build:
+   ```sh
+   cd demo
+   export VITE_MODEL_BASE_URL=https://huggingface.co/likithjayaramgowda234/defect-inspection-models/resolve/main
+   npm run test:e2e
+   ```
+   `tests/e2e/remote-models.spec.ts` checks that all six models are downloaded from that URL. To serve from a sub-path (for example `/projects/defect-inspection/`), also set `VITE_BASE_PATH`.
+3. Check the file sizes with `npm run check:size`, then upload `dist/` to Cloudflare Pages, which rejects files over 25 MiB.
 
-Check on the host:
+Checks:
 
-- **Headers:** multi-threaded WebAssembly needs `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. `public/_headers` sets them on hosts that read that file. Without them the demo runs on one thread.
-- **File size:** the WebGPU build of ONNX Runtime has a `.wasm` file of about 29 MB, above the per-file limit of some hosts.
-- **Licences:** the build contains the sample images. KSDD2 is CC BY-NC-SA 4.0 (non-commercial). The NEU database page states no licence.
+- **Headers:** multi-threaded WebAssembly needs `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`. Cloudflare Pages reads them from `public/_headers`, and `vite.config.ts` sends the same ones locally. Without them, or in a browser that does not support `credentialless`, the demo runs on one thread.
+- **CI:** on every push, `.github/workflows/demo.yml` builds, checks `dist/_headers` and runs the size check. Playwright runs only if the repository variable `VITE_MODEL_BASE_URL` is set, because the models are not in the repository.
+- **Licences:** the build contains the sample images. KSDD2 is CC BY-NC-SA 4.0 (non-commercial). The NEU database page states no licence. The page lists all three datasets and their credits.
 
 ## How it behaves
 

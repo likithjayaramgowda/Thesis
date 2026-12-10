@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "author": "Likith Jayaram Gowda",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "check:size": "node scripts/check-size.mjs",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test"
   },
@@ -17,7 +19,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "@webgpu/types": "^0.1.74",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

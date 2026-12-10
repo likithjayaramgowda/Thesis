@@ -6,7 +6,7 @@ import { figures, SOURCES } from './data';
 import { DEFAULT_CONF, type Box } from './lib/detect';
 import { lineCounts, percentile, verdict, type LineRecord } from './lib/verdict';
 import { DEFAULT_LINKS, mountGuide, type GuideLinks } from './guide';
-import type { Provider, Result, Source } from './protocol';
+import type { Result, Source } from './protocol';
 
 export interface DemoOptions {
   /** Where the ONNX files are fetched from. Default: the build's MODEL_BASE_URL. */
@@ -58,7 +58,6 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   const crops = $<HTMLInputElement>('crops');
   const showTruth = $<HTMLInputElement>('truth');
   const runButton = $<HTMLButtonElement>('run');
-  const gpuToggle = $<HTMLInputElement>('gpu');
   const track = $('samples');
   const viewport = $('viewport');
   const panel = $('panel');
@@ -68,11 +67,6 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     target.addEventListener(type, fn as EventListener);
     cleanups.push(() => target.removeEventListener(type, fn as EventListener));
   };
-
-  const forced = new URLSearchParams(location.search).get('ep');
-  const forceProvider: Provider | undefined = forced === 'webgpu' || forced === 'wasm' ? forced : undefined;
-  /** WebAssembly unless the visitor opts in (or ?ep= says otherwise). */
-  const wantedProvider = (): Provider => forceProvider ?? (gpuToggle.checked ? 'webgpu' : 'wasm');
 
   const inference = new Inference();
   let dataset: Dataset | null = null;
@@ -177,13 +171,12 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
       return label;
     }));
     status('Downloading models…');
-    $('gpu-note').hidden = true;
 
     const loading = inference.load(next, (p) => {
       const bar = bars.get(p.task)!;
       bar.value = p.loaded;
       bar.parentElement!.querySelector('span')!.textContent = p.cached ? 'from cache' : `${Math.round((100 * p.loaded) / p.total)}%`;
-    }, wantedProvider(), forceProvider !== undefined, modelBase);
+    }, modelBase);
 
     loadingModels = true;
     syncWorking();
@@ -198,10 +191,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
     if (mine !== generation) return;
     ready = true;
     runButton.disabled = false;
-    const name = info.provider === 'webgpu' ? 'WebGPU' : `WebAssembly (${info.threads} thread${info.threads === 1 ? '' : 's'})`;
-    status(`Ready. Running on ${name}${info.note ? `; ${info.note}` : ''}.`);
-    $('status').dataset.provider = info.provider;
-    $('gpu-note').hidden = info.provider !== 'webgpu';
+    status(`Ready. Running on WebAssembly (${info.threads} thread${info.threads === 1 ? '' : 's'}).`);
   }
 
   function renderStrip(ds: Dataset) {
@@ -507,10 +497,6 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
 
   // ---- wiring ----
 
-  gpuToggle.checked = forceProvider === 'webgpu';
-  gpuToggle.disabled = forceProvider !== undefined;
-  gpuToggle.onchange = () => { if (dataset) selectDataset(dataset).catch(fail); };
-
   const counts = stats.datasets;
   $('datasets').append(...DATASETS.map((ds) => {
     const button = document.createElement('button');
@@ -613,9 +599,6 @@ const template = (neuClasses: number) => `
       <div class="sdi-loader">
         <div id="progress"></div>
         <p id="status" role="status" class="sdi-status">Pick a dataset to download its two models.</p>
-        <label class="sdi-check"><input id="gpu" type="checkbox" /> <span>WebGPU: experimental (may be wrong on some GPUs)</span></label>
-        <p id="gpu-note" class="sdi-warning" hidden>Some GPU drivers return wrong numbers now and then, which the
-          start-up check against WebAssembly can miss. If results look odd, untick the WebGPU box.</p>
       </div>
     </section>
 
@@ -711,7 +694,6 @@ const template = (neuClasses: number) => `
       <li>Nothing was tested on a production line. "Run line" replays still images.</li>
       <li>The samples are a small class-balanced selection from the test splits; counts on them are not an accuracy measurement.</li>
       <li>A browser may decode a JPEG slightly differently from the Python code used in the thesis.</li>
-      <li>WebAssembly is the default and the checked path. WebGPU is optional and experimental: it gave wrong outputs on the one hardware GPU it was tested on (Intel Iris Xe, Linux, force-enabled).</li>
     </ul>
     <h3 class="sdi-h">Datasets and licences</h3>
     <ul>

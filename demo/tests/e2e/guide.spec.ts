@@ -34,7 +34,7 @@ test('guide drawer opens on a first visit, traps focus, closes with Esc and is r
 });
 
 test('NEU-DET leads with the defect type and never says PASS or FAIL', async ({ page }) => {
-  await page.goto('/?ep=wasm');
+  await page.goto('/');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'NEU-DET', exact: true }).click();
   await expect(page.locator('#status')).toHaveText(/^Ready/, { timeout: 120_000 });

@@ -24,9 +24,10 @@ describe('model list', () => {
     }
   });
 
-  it('fills the placeholders of the base URL', () => {
-    expect(modelUrl('DAGM', 'detector', 'https://example.test/{dataset}-{task}/resolve/main'))
-      .toBe('https://example.test/DAGM-detector/resolve/main/DAGM_yolov8n.onnx');
+  it('looks for each model in a folder named after its dataset', () => {
+    const want = 'https://example.test/resolve/main/DAGM/DAGM_yolov8n.onnx';
+    expect(modelUrl('DAGM', 'detector', 'https://example.test/resolve/main')).toBe(want);
+    expect(modelUrl('DAGM', 'detector', 'https://example.test/resolve/main/')).toBe(want);
   });
 });
 

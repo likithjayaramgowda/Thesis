@@ -3,11 +3,11 @@ import { resolve } from 'node:path';
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite';
 import { DATASETS, MODELS } from './src/config.ts';
 
-/** Serves /models/<file> from ../models in dev and preview. Only the six demo files; never part of the build. */
+/** Serves /models/<dataset>/<file> from ../models in dev and preview. Only the six demo files; never part of the build. */
 function localModels(): Plugin {
   const files = new Map(DATASETS.flatMap((ds) => [
-    [MODELS[ds].detector.file, resolve(import.meta.dirname, '../models/yolo/onnx', MODELS[ds].detector.file)],
-    [MODELS[ds].classifier.file, resolve(import.meta.dirname, '../models/cnn/onnx', MODELS[ds].classifier.file)],
+    [`${ds}/${MODELS[ds].detector.file}`, resolve(import.meta.dirname, '../models/yolo/onnx', MODELS[ds].detector.file)],
+    [`${ds}/${MODELS[ds].classifier.file}`, resolve(import.meta.dirname, '../models/cnn/onnx', MODELS[ds].classifier.file)],
   ] as [string, string][]));
   const serve: Connect.NextHandleFunction = (req, res, next) => {
     const path = files.get((req.url ?? '').split('?')[0]!.slice(1));
@@ -28,7 +28,7 @@ function localModels(): Plugin {
 // Cross-origin isolation, needed for multi-threaded WebAssembly. Mirrored in public/_headers.
 const headers = {
   'Cross-Origin-Opener-Policy': 'same-origin',
-  'Cross-Origin-Embedder-Policy': 'require-corp',
+  'Cross-Origin-Embedder-Policy': 'credentialless',
 };
 
 export default defineConfig(({ mode }) => ({

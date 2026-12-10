@@ -4,7 +4,6 @@ import preprocessingCheck from '../../results/corrected/demo_preprocessing_check
 import yoloValidation from '../../results/corrected/yolo_onnx_validation.csv?raw';
 import leakage from '../../results/corrected/ksdd2_leakage_counts.csv?raw';
 import parityWasm from '../../results/corrected/demo_browser_parity.csv?raw';
-import parityWebgpu from '../../results/corrected/demo_browser_parity_webgpu.csv?raw';
 import type { Dataset } from './config';
 
 type Row = Record<string, string>;
@@ -47,7 +46,6 @@ export const SOURCES = {
   detector: 'results/corrected/yolo_onnx_validation.csv',
   leakage: 'results/corrected/ksdd2_leakage_counts.csv',
   parity: 'results/corrected/demo_browser_parity.csv',
-  parityWebgpu: 'results/corrected/demo_browser_parity_webgpu.csv',
 } as const;
 
 export interface DatasetFigures {
@@ -68,7 +66,7 @@ export interface DatasetFigures {
 export interface Figures {
   datasets: Record<Dataset, DatasetFigures>;
   ksdd2: { leakedTestImages: number; testImages: number; cleanImages: number };
-  parity: { images: number; failures: number; webgpuFailedOn: string[]; webgpuFailures: number };
+  parity: { images: number; failures: number };
 }
 
 export function figures(): Figures {
@@ -94,7 +92,6 @@ export function figures(): Figures {
   }
   const leak = find(parseCsv(leakage), { source: 'datasets/KSDD2/labels/train.cache' });
   const wasm = parseCsv(parityWasm).filter((r) => r.provider === 'wasm');
-  const gpu = parseCsv(parityWebgpu);
   return {
     datasets,
     ksdd2: {
@@ -105,8 +102,6 @@ export function figures(): Figures {
     parity: {
       images: Number(wasm[0]!.n_images),
       failures: wasm.reduce((n, r) => n + Number(r.n_failures), 0),
-      webgpuFailedOn: gpu.filter((r) => Number(r.n_failures) > 0).map((r) => r.dataset!),
-      webgpuFailures: gpu.reduce((n, r) => n + Number(r.n_failures), 0),
     },
   };
 }

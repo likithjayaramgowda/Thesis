@@ -1,0 +1,7 @@
+model_kind,dataset,unit,train,val,test,source,note
+detector,NEU-DET,images,1085,232,233,notebook 01 statistics cell output; notebook 02 test evaluation (233 images),Detector label set has 6 names but 'scratched' has no instances (docs/ERRATA.md finding 3)
+detector,DAGM,images,,,766,notebook 02 test evaluation (docs/ERRATA.md finding 4),Notebook 01 reported 4830/1035/1035 but fewer files were present when the model was trained and tested; the train and val counts the detector saw were not recorded
+detector,KSDD2,images,4667,545,503,notebook 01 statistics cell output; results/corrected/ksdd2_leakage_counts.csv (labels/train.cache lists 4667),Train holds duplicated images and 365 of the 501 classification test images (docs/ERRATA.md finding 4 and KSDD2 leakage); see results/corrected/ksdd2_clean_rescore.csv for the clean subset
+classifier,NEU-DET,samples,3620,766,805,notebook 03 dataset cell output,Full images plus crops; 805 test samples come from 233 images; 5 classes (docs/ERRATA.md finding 3)
+classifier,DAGM,images,3616,771,766,notebook 03 dataset cell output,Notebook 01 reported 4830/1035/1035 (docs/ERRATA.md finding 4)
+classifier,KSDD2,images,4669,545,501,notebook 03 dataset cell output,Train contains duplicates and at least 37 test images (docs/ERRATA.md KSDD2 leakage)

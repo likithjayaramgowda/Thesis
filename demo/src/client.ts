@@ -1,6 +1,6 @@
 // Promise interface to the inference worker.
 import { MODEL_BASE_URL, type Dataset } from './config';
-import type { FromWorker, Provider, Result, Source, ToWorker } from './protocol';
+import type { FromWorker, Result, Source, ToWorker } from './protocol';
 
 type Progress = Extract<FromWorker, { type: 'progress' }>;
 type Ready = Extract<FromWorker, { type: 'ready' }>;
@@ -38,13 +38,13 @@ export class Inference {
     });
   }
 
-  /** A new worker per dataset: ONNX Runtime cannot switch builds or providers inside one. */
-  load(dataset: Dataset, progress: (p: Progress) => void, provider: Provider, forced: boolean, modelBase: string = MODEL_BASE_URL): Promise<Ready> {
+  /** A new worker per dataset: it cancels a load in progress and frees the old models' memory. */
+  load(dataset: Dataset, progress: (p: Progress) => void, modelBase: string = MODEL_BASE_URL): Promise<Ready> {
     this.stop('cancelled');
     this.worker.terminate();
     this.start();
     const baseUrl = new URL(modelBase, location.href).href.replaceAll('%7B', '{').replaceAll('%7D', '}');
-    return this.send<Ready>({ type: 'load', id: this.nextId++, dataset, baseUrl, provider, forced }, progress);
+    return this.send<Ready>({ type: 'load', id: this.nextId++, dataset, baseUrl }, progress);
   }
 
   async run(source: Source, cropThreshold: number | null): Promise<Result> {
