@@ -1,0 +1,19 @@
+dataset,model,format,evaluation_set,n_images,map50,map50_95,precision,recall,map50_minus_pytorch,map50_95_minus_pytorch,conf,iou,input_shape,model_file,ultralytics,torch,onnxruntime_version,tflite_version
+NEU-DET,yolov8n,pytorch,published test split,233,0.6732,0.3666,0.658,0.6358,0.0,0.0,0.001,0.7,640x640,models/yolo/full/NEU-DET_yolov8n_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+NEU-DET,yolov8n,onnx_fp32,published test split,233,0.6732,0.3666,0.658,0.6358,-0.0,-0.0,0.001,0.7,640x640,models/yolo/onnx/NEU-DET_yolov8n.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+NEU-DET,yolov8n,tflite_fp32,published test split,233,0.6732,0.3666,0.658,0.6358,-0.0,-0.0,0.001,0.7,640x640,models/yolo/full/NEU-DET_yolov8n_best_saved_model/NEU-DET_yolov8n_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+NEU-DET,yolov8s,pytorch,published test split,233,0.6705,0.3722,0.6677,0.6338,0.0,0.0,0.001,0.7,640x640,models/yolo/full/NEU-DET_yolov8s_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+NEU-DET,yolov8s,onnx_fp32,published test split,233,0.6705,0.3722,0.6677,0.6338,0.0,0.0,0.001,0.7,640x640,models/yolo/onnx/NEU-DET_yolov8s.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+NEU-DET,yolov8s,tflite_fp32,published test split,233,0.6705,0.3722,0.6677,0.6338,-0.0,-0.0,0.001,0.7,640x640,models/yolo/full/NEU-DET_yolov8s_best_saved_model/NEU-DET_yolov8s_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8n,pytorch,published test split,766,1.0,0.6224,0.9837,1.0,0.0,0.0,0.001,0.7,640x640,models/yolo/full/DAGM_yolov8n_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8n,onnx_fp32,published test split,766,1.0,0.6224,0.9837,1.0,0.0,0.0,0.001,0.7,640x640,models/yolo/onnx/DAGM_yolov8n.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8n,tflite_fp32,published test split,766,1.0,0.6224,0.9837,1.0,0.0,0.0,0.001,0.7,640x640,models/yolo/full/DAGM_yolov8n_best_saved_model/DAGM_yolov8n_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8s,pytorch,published test split,766,0.9943,0.6152,0.948,0.9898,0.0,0.0,0.001,0.7,640x640,models/yolo/full/DAGM_yolov8s_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8s,onnx_fp32,published test split,766,0.9943,0.6152,0.948,0.9898,0.0,0.0,0.001,0.7,640x640,models/yolo/onnx/DAGM_yolov8s.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+DAGM,yolov8s,tflite_fp32,published test split,766,0.9943,0.6152,0.948,0.9898,0.0,0.0,0.001,0.7,640x640,models/yolo/full/DAGM_yolov8s_best_saved_model/DAGM_yolov8s_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8n,pytorch,clean subset,101,0.4659,0.2351,0.6341,0.6364,0.0,0.0,0.001,0.7,640x640,models/yolo/full/KSDD2_yolov8n_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8n,onnx_fp32,clean subset,101,0.4659,0.2351,0.6341,0.6364,0.0,0.0,0.001,0.7,640x640,models/yolo/onnx/KSDD2_yolov8n.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8n,tflite_fp32,clean subset,101,0.4659,0.2351,0.6341,0.6364,0.0,0.0,0.001,0.7,640x640,models/yolo/full/KSDD2_yolov8n_best_saved_model/KSDD2_yolov8n_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8s,pytorch,clean subset,101,0.5649,0.2606,0.5918,0.5455,0.0,0.0,0.001,0.7,640x640,models/yolo/full/KSDD2_yolov8s_best.pt,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8s,onnx_fp32,clean subset,101,0.5649,0.2606,0.5918,0.5455,0.0,0.0,0.001,0.7,640x640,models/yolo/onnx/KSDD2_yolov8s.onnx,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1
+KSDD2,yolov8s,tflite_fp32,clean subset,101,0.5649,0.2606,0.5918,0.5455,0.0,0.0,0.001,0.7,640x640,models/yolo/full/KSDD2_yolov8s_best_saved_model/KSDD2_yolov8s_best_float32.tflite,8.4.231,2.15.0+cpu,1.32.0,ai-edge-litert 2.4.1

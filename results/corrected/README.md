@@ -176,3 +176,7 @@ Source: `results/corrected/failure_counts.csv`.
 - NEU-DET has no good images. The detector columns use its 233 test images; the classifier was wrong on 11 of 805 samples (`classifier_errors`).
 - `failure_cases.csv` lists the 6 worst misses and 6 worst false alarms per dataset, with the sort rule in the script's docstring.
 - **Software:** Python 3.14.4, torch 2.15.0 (CPU), torchvision 0.29.2, onnxruntime 1.32.0, opencv 5.1.0, pillow 13.0.0, grad-cam 1.5.7.
+
+## Benchmark v2
+
+`bench_v2.csv`, `bench_v2_yolo_map.csv` and `bench_v2_parity.csv` are new, written by `scripts/bench_v2.py`. Inference only; no earlier result file changed. See `results/corrected/bench_v2_README.md`.
