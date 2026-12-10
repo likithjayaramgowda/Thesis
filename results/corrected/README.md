@@ -154,3 +154,25 @@ Three files added for the browser demo in `demo/`. They compare the browser code
 - **DAGM detector:** train and validation counts are empty. Notebook 01 reported 4830 and 1035, but `docs/ERRATA.md` finding 4 shows that fewer files were present when the models ran, and no notebook printed the detector's own counts.
 - **KSDD2 detector test:** 503 is the notebook 01 figure; it is not the number of images the published scores were computed on (see the reproduction check above).
 - **NEU-DET classifier:** counts are samples (full images plus crops), not images.
+
+## Failure cases of the demo models
+
+`failure_counts.csv` and `failure_cases.csv` are new, written by `tools/make_failure_gallery.py`. Inference only; no earlier file changed. Models: YOLOv8n ONNX and MobileNetV3-L ONNX FP32; the `.pth` weights, used for the Grad-CAM heatmaps, gave the same top-1 class on every classifier test sample (`onnx_pth_class_disagreements`).
+
+A predicted box (confidence 0.25, NMS IoU 0.45) matches a labelled box of the same class at IoU 0.5 or more, one to one. This is a count at one threshold, not mAP.
+
+Source: `results/corrected/failure_counts.csv`.
+
+| Dataset | Subset | Images | Labelled boxes missed | Predicted boxes unmatched | Defective called OK | Good called defective |
+|---|---|---|---|---|---|---|
+| NEU-DET | full_test | 233 | 178 of 572 | 154 of 548 | - | - |
+| DAGM | full_test | 766 | 0 of 98 | 1 of 99 | 17 of 98 | 11 of 668 |
+| KSDD2 | full_test | 501 | 13 of 38 | 10 of 35 | 2 of 54 | 29 of 447 |
+| KSDD2 | clean | 136 | 5 of 11 | 3 of 9 | 1 of 17 | 9 of 119 |
+| KSDD2 | also_in_training | 365 | 8 of 27 | 7 of 26 | 1 of 37 | 20 of 328 |
+
+- **KSDD2 `full_test` includes images seen in training** (`also_in_training` = not in `results/integrity/ksdd2_clean_test.json`). Do not quote it as held-out performance.
+- 16 defective KSDD2 images have no box label (`n_defective_without_box_label`). They count for the classifier columns only.
+- NEU-DET has no good images. The detector columns use its 233 test images; the classifier was wrong on 11 of 805 samples (`classifier_errors`).
+- `failure_cases.csv` lists the 6 worst misses and 6 worst false alarms per dataset, with the sort rule in the script's docstring.
+- **Software:** Python 3.14.4, torch 2.15.0 (CPU), torchvision 0.29.2, onnxruntime 1.32.0, opencv 5.1.0, pillow 13.0.0, grad-cam 1.5.7.

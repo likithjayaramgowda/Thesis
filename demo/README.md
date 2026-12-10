@@ -85,6 +85,18 @@ Checks:
 - **CI:** on every push, `.github/workflows/demo.yml` builds, checks `dist/_headers` and runs the size check. Playwright runs only if the repository variable `VITE_MODEL_BASE_URL` is set, because the models are not in the repository.
 - **Licences:** the build contains the sample images. KSDD2 is CC BY-NC-SA 4.0 (non-commercial). The NEU database page states no licence. The page lists all three datasets and their credits.
 
+## Where it fails
+
+`failures.html` shows the worst misses and false alarms of the two models on each test split: ground truth, prediction and a Grad-CAM heatmap of the classifier. Regenerate from the repository root (needs the datasets, the models and the `grad-cam` package):
+
+```sh
+python tools/make_failure_gallery.py
+```
+
+It writes `public/gallery/<ds>/` (panels and `index.json` with the captions), `results/corrected/failure_counts.csv` and `results/corrected/failure_cases.csv`. The panels (WebP, quality 85) are committed, so a build from a fresh clone includes them. A host site that uses `mountDemo()` needs `failures.html` and `gallery/` served under `basePath` for the link in the header.
+
+Images from [NEU-DET](http://faculty.neu.edu.cn/songkechen/zh_CN/zdylm/263270/list/), [DAGM 2007](https://zenodo.org/records/12750201) and [KSDD2](https://www.vicos.si/resources/kolektorsdd2/) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)), shown for non-commercial research and demonstration only.
+
 ## How it behaves
 
 - **Verdict:** DAGM and KSDD2 FAIL if a box reaches the threshold or the classifier says defective. NEU-DET shows the classifier's defect type; its reject gate follows the boxes only, because it has no defect-free images.

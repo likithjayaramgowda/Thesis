@@ -1,0 +1,101 @@
+{
+  "dataset": "NEU-DET",
+  "items": [
+    {
+      "kind": "miss",
+      "rank": 1,
+      "image": "miss_1.webp",
+      "source": "scratches_290.jpg",
+      "caption": "1 of 1 inclusion box not matched (no box nearby); the classifier says rolled in scale (0.98).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 2,
+      "image": "miss_2.webp",
+      "source": "rolled-in_scale_238.jpg",
+      "caption": "2 of 2 rolled in scale boxes not matched (closest box IoU 0.40); the classifier says rolled in scale (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 3,
+      "image": "miss_3.webp",
+      "source": "patches_195.jpg",
+      "caption": "2 of 6 inclusion/patches boxes not matched (closest box IoU 0.47); the classifier says patches (0.97).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 4,
+      "image": "miss_4.webp",
+      "source": "crazing_202.jpg",
+      "caption": "1 of 1 crazing box not matched (no box nearby); the classifier says crazing (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 5,
+      "image": "miss_5.webp",
+      "source": "rolled-in_scale_252.jpg",
+      "caption": "2 of 2 rolled in scale boxes not matched (closest box IoU 0.22); the classifier says rolled in scale (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 6,
+      "image": "miss_6.webp",
+      "source": "crazing_104.jpg",
+      "caption": "3 of 4 crazing boxes not matched (no box nearby); the classifier says crazing (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 1,
+      "image": "false_alarm_1.webp",
+      "source": "scratches_231.jpg",
+      "caption": "1 unmatched box on a defective image, at confidence 0.82 away from every labelled defect; the classifier says inclusion (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 2,
+      "image": "false_alarm_2.webp",
+      "source": "rolled-in_scale_106.jpg",
+      "caption": "1 unmatched box on a defective image, at confidence 0.72 away from every labelled defect; the classifier says rolled in scale (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 3,
+      "image": "false_alarm_3.webp",
+      "source": "inclusion_42.jpg",
+      "caption": "3 unmatched boxes on a defective image: one at confidence 0.65 away from every labelled defect; the classifier says inclusion (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 4,
+      "image": "false_alarm_4.webp",
+      "source": "scratches_132.jpg",
+      "caption": "2 unmatched boxes on a defective image: one at confidence 0.60 away from every labelled defect; the classifier says inclusion (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 5,
+      "image": "false_alarm_5.webp",
+      "source": "inclusion_23.jpg",
+      "caption": "2 unmatched boxes on a defective image: one at confidence 0.57 away from every labelled defect; the classifier says inclusion (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 6,
+      "image": "false_alarm_6.webp",
+      "source": "patches_182.jpg",
+      "caption": "3 unmatched boxes on a defective image: one at confidence 0.55 away from every labelled defect; the classifier says patches (1.00).",
+      "inTraining": false
+    }
+  ]
+}

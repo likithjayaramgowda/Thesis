@@ -1,0 +1,6 @@
+dataset,subset,confidence,match_iou,n_images,n_defective,n_good,n_defective_without_box_label,gt_boxes,gt_boxes_missed,images_with_missed_box,pred_boxes_scored,false_alarm_boxes,good_images_with_box,classifier_defective_called_ok,classifier_good_called_defective,miss_images,false_alarm_images,classifier_test_samples,classifier_errors,onnx_pth_class_disagreements
+NEU-DET,full_test,0.25,0.5,233,233,0,0,572,178,119,548,154,,,,119,111,805,11,0
+DAGM,full_test,0.25,0.5,766,98,668,0,98,0,0,99,1,0,17,11,17,12,766,28,0
+KSDD2,full_test,0.25,0.5,501,54,447,16,38,13,13,35,10,0,2,29,14,36,501,31,0
+KSDD2,clean,0.25,0.5,136,17,119,6,11,5,5,9,3,0,1,9,6,11,,,
+KSDD2,also_in_training,0.25,0.5,365,37,328,10,27,8,8,26,7,0,1,20,8,25,,,

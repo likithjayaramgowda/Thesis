@@ -1,0 +1,17 @@
+/* "Where it fails" page. Colours and type come from demo.css. */
+.sdi-demo.sdi-fails {
+  min-height: 100vh;
+  border-radius: 0;
+
+  .sdi-shell { max-width: 1150px; margin: 0 auto; }
+  .sdi-top .sdi-guide-btn { text-decoration: none; }
+  .sdi-fails-nav { display: flex; gap: 20px; margin: 20px 0 0; font-weight: 600; }
+  .sdi-fails-set { margin-top: 28px; }
+  .sdi-fails-set > h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .sdi-fails-set > ul { padding-left: 18px; }
+  .sdi-fails-set > h3 { margin: 18px 0 8px; }
+  .sdi-fails-list { display: grid; gap: 14px; }
+  figure { background: var(--demo-surface); border: 1px solid var(--demo-border); border-radius: var(--demo-radius); overflow: hidden; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 8px 12px; }
+}

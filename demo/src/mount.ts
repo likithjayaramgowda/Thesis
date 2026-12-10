@@ -45,7 +45,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   const links = { ...DEFAULT_LINKS, ...options.links };
   const stats = figures();
 
-  el.innerHTML = template(stats.datasets['NEU-DET'].classes);
+  el.innerHTML = template(stats.datasets['NEU-DET'].classes, `${basePath}failures.html`);
   const root = el.querySelector<HTMLElement>('.sdi-demo')!;
   const theme = options.theme ?? 'dark';
   if (typeof theme === 'string') root.dataset.theme = theme;
@@ -576,7 +576,7 @@ export function mountDemo(el: HTMLElement, options: DemoOptions = {}): DemoHandl
   };
 }
 
-const template = (neuClasses: number) => `
+const template = (neuClasses: number, failuresUrl: string) => `
 <div class="sdi-demo" data-theme="dark" data-line="idle" data-working="false">
   <div class="sdi-bg" aria-hidden="true"><div class="sdi-bg-grid"></div><div class="sdi-bg-band"></div><div class="sdi-bg-glow" id="glow"></div></div>
   <div class="sdi-shell" id="shell">
@@ -587,6 +587,7 @@ const template = (neuClasses: number) => `
     </div>
     <div class="sdi-top-side">
       <p class="sdi-privacy"><span class="sdi-dot" aria-hidden="true"></span><span><strong>Images never leave the browser:</strong> there is no server that receives them.</span></p>
+      <a class="sdi-guide-btn" href="${failuresUrl}">Where it fails</a>
       <button type="button" class="sdi-guide-btn" id="guide-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="guide">How it works</button>
     </div>
   </header>

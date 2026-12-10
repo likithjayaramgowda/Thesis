@@ -1,0 +1,101 @@
+{
+  "dataset": "DAGM",
+  "items": [
+    {
+      "kind": "miss",
+      "rank": 1,
+      "image": "miss_1.webp",
+      "source": "dagm_c4_train_1013.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 2,
+      "image": "miss_2.webp",
+      "source": "dagm_c1_test_0121.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (1.00).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 3,
+      "image": "miss_3.webp",
+      "source": "dagm_c4_train_0804.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (0.99).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 4,
+      "image": "miss_4.webp",
+      "source": "dagm_c4_test_0197.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (0.93).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 5,
+      "image": "miss_5.webp",
+      "source": "dagm_c1_train_1140.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (0.93).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 6,
+      "image": "miss_6.webp",
+      "source": "dagm_c1_test_0556.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (0.93).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 1,
+      "image": "false_alarm_1.webp",
+      "source": "dagm_c5_train_0874.jpg",
+      "caption": "The classifier calls this good image defective (0.77).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 2,
+      "image": "false_alarm_2.webp",
+      "source": "dagm_c2_test_0110.jpg",
+      "caption": "The classifier calls this good image defective (0.63).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 3,
+      "image": "false_alarm_3.webp",
+      "source": "dagm_c5_train_0678.jpg",
+      "caption": "The classifier calls this good image defective (0.60).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 4,
+      "image": "false_alarm_4.webp",
+      "source": "dagm_c5_train_0586.jpg",
+      "caption": "The classifier calls this good image defective (0.57).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 5,
+      "image": "false_alarm_5.webp",
+      "source": "dagm_c5_train_0628.jpg",
+      "caption": "The classifier calls this good image defective (0.56).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 6,
+      "image": "false_alarm_6.webp",
+      "source": "dagm_c5_train_0714.jpg",
+      "caption": "The classifier calls this good image defective (0.55).",
+      "inTraining": false
+    }
+  ]
+}

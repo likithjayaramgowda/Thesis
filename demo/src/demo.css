@@ -82,7 +82,7 @@
   .sdi-top-side { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
   .sdi-guide-btn {
     padding: 8px 16px; border-radius: 6px; border: 1px solid var(--demo-muted); background: var(--demo-surface);
-    font-weight: 600; &:hover { border-color: var(--demo-text); }
+    font-weight: 600; text-decoration: none; &:hover { border-color: var(--demo-text); }
   }
   .sdi-privacy { display: flex; align-items: baseline; gap: 8px; font-size: .85rem; max-width: 34rem; }
   .sdi-dot { width: 8px; height: 8px; align-self: center; border-radius: 50%; background: var(--demo-pass); flex: none; }

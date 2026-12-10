@@ -1,0 +1,101 @@
+{
+  "dataset": "KSDD2",
+  "items": [
+    {
+      "kind": "miss",
+      "rank": 1,
+      "image": "miss_1.webp",
+      "source": "ksdd2_Test_20544.jpg",
+      "caption": "1 of 1 defect box not matched (no box nearby); the classifier says non-defective (0.90). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "miss",
+      "rank": 2,
+      "image": "miss_2.webp",
+      "source": "ksdd2_Train_10235.jpg",
+      "caption": "The detector matched every labelled defect, but the classifier says non-defective (0.67).",
+      "inTraining": false
+    },
+    {
+      "kind": "miss",
+      "rank": 3,
+      "image": "miss_3.webp",
+      "source": "ksdd2_Train_11956.jpg",
+      "caption": "1 of 1 defect box not matched (no box nearby); the classifier says defective (0.61). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "miss",
+      "rank": 4,
+      "image": "miss_4.webp",
+      "source": "ksdd2_Train_10159.jpg",
+      "caption": "1 of 1 defect box not matched (no box nearby); the classifier says defective (1.00). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "miss",
+      "rank": 5,
+      "image": "miss_5.webp",
+      "source": "ksdd2_Train_10223.jpg",
+      "caption": "1 of 1 defect box not matched (no box nearby); the classifier says defective (0.98). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "miss",
+      "rank": 6,
+      "image": "miss_6.webp",
+      "source": "ksdd2_Test_20969.jpg",
+      "caption": "1 of 1 defect box not matched (no box nearby); the classifier says defective (0.97).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 1,
+      "image": "false_alarm_1.webp",
+      "source": "ksdd2_Test_20817.jpg",
+      "caption": "The classifier calls this good image defective (0.98). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 2,
+      "image": "false_alarm_2.webp",
+      "source": "ksdd2_Train_10757.jpg",
+      "caption": "The classifier calls this good image defective (0.96).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 3,
+      "image": "false_alarm_3.webp",
+      "source": "ksdd2_Test_20944.jpg",
+      "caption": "The classifier calls this good image defective (0.91).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 4,
+      "image": "false_alarm_4.webp",
+      "source": "ksdd2_Test_20894.jpg",
+      "caption": "The classifier calls this good image defective (0.88).",
+      "inTraining": false
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 5,
+      "image": "false_alarm_5.webp",
+      "source": "ksdd2_Train_10068.jpg",
+      "caption": "The classifier calls this good image defective (0.87). This image was also in the training data.",
+      "inTraining": true
+    },
+    {
+      "kind": "false_alarm",
+      "rank": 6,
+      "image": "false_alarm_6.webp",
+      "source": "ksdd2_Train_11630.jpg",
+      "caption": "The classifier calls this good image defective (0.86).",
+      "inTraining": false
+    }
+  ]
+}
